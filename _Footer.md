@@ -1,0 +1,1 @@
+*The NetSec Wiki is the working space for members of [COST Action CA24154](https://www.cost.eu/actions/CA24154/). For the public face of the Action, visit [netsec-cost.eu](https://netsec-cost.eu). Editable by any repo collaborator; no PR required.*
