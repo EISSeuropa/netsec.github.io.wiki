@@ -55,6 +55,53 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-05-20 · Branch & tag protection via GitHub rulesets
+
+**Context.** The repo had grown to the point where a single
+catastrophic operation — force-pushing `main`, deleting `main`,
+re-pointing a published release tag — could quietly undo Deliverable
+D1 with no audit trail to recover from. Standard branch protection
+on `main` was overdue.
+
+**Decision.** Two GitHub rulesets are now active on the repository:
+
+- **`protect-main`** (default branch). Restricts deletions and
+  force-pushes (no bypass); requires a pull request before merging;
+  requires linear history; requires the four CodeQL status checks
+  to pass; requires conversation resolution; restricts merge
+  methods to squash. **Bypass: Repository Admin role**, so
+  `scripts/release.sh` can push the changelog-promotion commit
+  directly while everything else routes through PR + CodeQL.
+- **`protect-release-tags`** (tags matching `v*`). Restricts
+  deletions, updates, and non-fast-forward updates. **No bypass for
+  anyone, including admins.** Release tags are immutable once
+  published; to correct a mis-tagged release the ruleset must be
+  temporarily disabled from the UI.
+
+**Rationale.** Routine flow is unaffected — PR, CodeQL, squash-merge
+exactly as before. The only "new" friction lands on the catastrophic
+side: force-push and tag-rewrite are not possible by accident, not
+even for admins on `protect-release-tags`. The bypass on
+`protect-main` keeps the release pipeline working without weakening
+the protection for everyone else. The Admin-role keying of the
+bypass also adds a useful invariant: anyone who can cut a release
+has explicit, named permission for it.
+
+**Implications for handover.** The release-cutter needs the repo
+`Admin` role (not `Maintain`), and any automation PAT needs
+`Administration: read+write`. Both are now first-class items on the
+admin handover checklist in
+[`docs/admin-guide.md`](https://github.com/EISSeuropa/netsec.github.io/blob/main/docs/admin-guide.md#handover-checklist)
+and PDF Section 06.
+
+**Who decided.** Site maintainer (AL), in consultation with Action
+Chair.
+
+**Revisit when.** If contributors find the `protect-main` flow too
+restrictive in practice (unlikely, given the bypass), or when we
+move to a multi-admin model and want to revisit the bypass-actor
+list. Tag protection should not be relaxed.
+
 ## 2026-05-20 · Adopt Semantic Versioning from v1.0.0
 
 **Context.** The repository had no formal release process. Every
