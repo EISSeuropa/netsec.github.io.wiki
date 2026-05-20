@@ -55,6 +55,45 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-05-20 · Adopt Semantic Versioning from v1.0.0
+
+**Context.** The repository had no formal release process. Every
+substantive bit of work landed on `main` and shipped immediately
+through GitHub Pages, with no human-friendly milestone marker. As
+the Action grows and external collaborators land, this would make
+it hard to point at a specific state of the deliverable.
+
+**Decision.** From now on, the repository follows [Semantic
+Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) starting at
+`v1.0.0`. The convention is documented in the [Versioning section
+of README.md](https://github.com/EISSeuropa/netsec.github.io/blob/main/README.md#versioning)
+and the per-release notes in
+[`CHANGELOG.md`](https://github.com/EISSeuropa/netsec.github.io/blob/main/CHANGELOG.md).
+For a deliverable that is a website + directory + documentation
+pack rather than a software library:
+
+- **MAJOR** (`x.0.0`) — foundational reset of scope, identity, or
+  platform. Rare.
+- **MINOR** (`1.x.0`) — a big new project: a new top-level page,
+  a new pipeline, a new locale, a new top-level feature. Default
+  for substantive work.
+- **PATCH** (`1.0.x`) — bug fixes, copy edits, content refreshes,
+  small UX tweaks.
+
+**Rationale.** Three pulls in this direction: (1) clarifying for
+the MC and external evaluators what "the current version" means;
+(2) giving the documentation pack a canonical state to refer back
+to; (3) making it cheap to compare releases via the GitHub
+`/compare/v1.0.0...HEAD` URL pattern.
+
+**Who decided.** Site maintainer (AL), in consultation with Action
+Chair.
+
+**Revisit when.** If contributors find the convention unclear, or
+when we reach a point where the docs-PDF version axis and the
+repo-release version axis should consolidate. Likely at the next
+MAJOR.
+
 ## 2026-05-20 · Three-surface documentation split
 
 **Context.** The Action has accumulated three places where
