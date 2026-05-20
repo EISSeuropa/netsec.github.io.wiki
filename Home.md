@@ -1,5 +1,11 @@
 # Welcome to the NetSec Wiki
 
+<p align="center">
+  <a href="https://netsec-cost.eu/press-kit.html">
+    <img src="https://raw.githubusercontent.com/EISSeuropa/netsec.github.io/main/docs/promo/poster-promo-card.png" alt="NetSec promotional poster — Networking European security knowledge. Click for the full press kit." width="320">
+  </a>
+</p>
+
 This is the working space for **COST Action CA24154 — Networking
 European Security Knowledge (NetSec)**. It sits alongside two other
 documentation surfaces, each with a different job:

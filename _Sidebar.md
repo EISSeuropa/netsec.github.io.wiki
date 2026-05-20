@@ -18,7 +18,7 @@
 - *WG4 · Inclusion & Dissemination*
 
 **Resources**
-- *Templates*
+- [Templates & press kit](Templates)
 - *External resources*
 - *Lessons learned*
 
