@@ -1,0 +1,58 @@
+# How-tos
+
+Step-by-step recipes for things members do regularly. If you find
+yourself walking a colleague through something for the third time,
+write it up here.
+
+## Conventions
+
+- **One how-to per page.** Title the page `How-to-<verb-phrase>`,
+  for example `How-to-host-a-NetSec-event`.
+- **Numbered steps.** Each step should be one concrete action.
+- **Link to the canonical reference.** Most how-tos will link to a
+  page on netsec-cost.eu, on e-COST, or in the COST Annotated Rules.
+- **State the trigger and the outcome.** "When you have an STSM
+  approved … you end up with the funds in your bank account."
+
+## How-tos planned (write these as the need arises)
+
+### Grants and mobility
+
+- *How to apply for an STSM*
+- *How to claim STSM reimbursement*
+- *How to apply for an ITC Conference Grant*
+- *How to apply for a Dissemination Conference Grant*
+- *How to apply for a Training School Grant*
+
+### Meetings
+
+- *How to host a NetSec WG meeting*
+- *How to host a NetSec plenary*
+- *How to claim travel reimbursement for an MC meeting*
+
+### Directory and outreach
+
+- *How to update your bio after submitting the form*
+- *How to propose a deletion from the directory*
+- *How to add a new event to the public calendar*
+- *How to draft a NetSec blog post / news item*
+
+### Deliverables
+
+- *How to draft a NetSec deliverable*
+- *How to submit a deliverable for review*
+- *How to acknowledge NetSec funding in a publication*
+
+## Index of how-tos written
+
+*None yet. Add the first one above.*
+
+<!-- When you add a new how-to, paste the link at the TOP of this
+     section, like:
+
+     - [How to apply for an STSM](How-to-apply-for-an-STSM)
+-->
+
+---
+
+*Last reviewed: 2026-05-20 by AL*
