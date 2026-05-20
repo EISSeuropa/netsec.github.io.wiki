@@ -1,1 +1,76 @@
-Welcome to the netsec.github.io wiki!
+# Welcome to the NetSec Wiki
+
+This is the working space for **COST Action CA24154 — Networking
+European Security Knowledge (NetSec)**. It sits alongside two other
+documentation surfaces, each with a different job:
+
+| Surface | Audience | What you'll find there |
+| --- | --- | --- |
+| 🌐 [netsec-cost.eu](https://netsec-cost.eu) | The world | The polished, multilingual public face of the Action: what NetSec is, who's involved, calls and grants, the open directory, the calendar. |
+| 📚 [`docs/` in the repo](https://github.com/EISSeuropa/netsec.github.io/tree/main/docs) | Site maintainers and admins | Technical documentation of the website itself: architecture, design system, admin guide, translation, SEO, security, the PDF deliverable pack. |
+| 📓 **This Wiki** | NetSec members and MC representatives | The day-to-day working knowledge of the Action: glossary, FAQ, how-tos, meeting notes, decisions log, working-group landing pages, templates, lessons learned. |
+
+The shorthand: **the website is the front door, `docs/` is the engine
+room, this Wiki is the staff room.**
+
+## Why this Wiki exists
+
+NetSec involves dozens of researchers across 30 countries, with
+rolling turnover as new MC representatives join and old ones rotate
+out. Without a shared space, the same questions get answered by email
+over and over, the same acronyms get explained from scratch, and the
+same decisions get re-litigated six months later. This Wiki is where
+that shared institutional memory lives.
+
+It is **public-readable** by default, matching the Action's
+open-by-default stance, but it is not indexed or branded as part of
+`netsec-cost.eu`. Treat it as your working notes, not as official
+output.
+
+## Start here
+
+- 📖 **[Glossary](Glossary)** — every NetSec and COST acronym,
+  decoded. Read this first if you have just joined.
+- ❓ **[FAQ for new members](FAQ)** — the questions everyone asks in
+  their first month.
+- 🎒 **Onboarding for new MC reps** *(to come)* — the one page to
+  send to a new representative.
+- 📅 **Meeting notes & agendas** *(to come)*
+- 🧭 **Decisions log** *(to come)*
+
+## How to contribute
+
+Anyone with write access to the [main
+repository](https://github.com/EISSeuropa/netsec.github.io) can edit
+this Wiki directly in the browser. Click *Edit* on any page, make
+your change, save. There is no pull request, no review queue, no
+deploy pipeline; the change is live as soon as you click Save.
+
+Please follow the light conventions below:
+
+- **British English.** *Organisation*, *centre*, *behaviour*.
+- **Sentence-case headings.** "Working-group meetings", not "Working
+  Group Meetings".
+- **One `H1` per page**, in the page title.
+- **Link out rather than duplicate.** If a fact lives on
+  `netsec-cost.eu` or in the `docs/` folder, link to it; do not copy
+  it across, or the two will drift.
+- **Sign decisions and meeting notes** with date and initials.
+- **Page footer**: end each page with `_Last reviewed: YYYY-MM-DD by
+  XX_` so stale pages are visibly stale.
+
+## What does *not* belong here
+
+- Anything that is also on `netsec-cost.eu`. Link to the canonical
+  version.
+- Site-maintainer documentation. That belongs in
+  [`docs/`](https://github.com/EISSeuropa/netsec.github.io/tree/main/docs).
+- Drafts of formal deliverables. Those want proper version control
+  and a real review trail in the repository.
+- Personal data not already in the public directory.
+- Anything that needs translation. The Wiki is English-only by
+  convention; the multilingual story stays on the public site.
+
+---
+
+_Last reviewed: 2026-05-20 by AL_
