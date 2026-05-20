@@ -20,7 +20,7 @@
 **Resources**
 - [Templates & press kit](Templates)
 - [External resources](External-resources)
-- *Lessons learned*
+- [Lessons learned](Lessons-learned)
 
 ---
 
