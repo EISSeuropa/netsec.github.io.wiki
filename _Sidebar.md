@@ -12,14 +12,14 @@
 - [How-tos](How-tos)
 
 **Working groups**
-- *WG1 · Management & Coordination*
-- *WG2 · Framework Development*
-- *WG3 · Tools & Training*
-- *WG4 · Inclusion & Dissemination*
+- [WG1 · Management & Coordination](WG1)
+- [WG2 · Framework Development](WG2)
+- [WG3 · Tools & Training](WG3)
+- [WG4 · Inclusion & Dissemination](WG4)
 
 **Resources**
 - [Templates & press kit](Templates)
-- *External resources*
+- [External resources](External-resources)
 - *Lessons learned*
 
 ---

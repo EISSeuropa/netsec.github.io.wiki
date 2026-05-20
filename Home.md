@@ -39,10 +39,32 @@ output.
   decoded. Read this first if you have just joined.
 - ❓ **[FAQ for new members](FAQ)** — the questions everyone asks in
   their first month.
-- 🎒 **Onboarding for new MC reps** *(to come)* — the one page to
+- 🎒 **[Onboarding for new MC reps](Onboarding)** — the one page to
   send to a new representative.
-- 📅 **Meeting notes & agendas** *(to come)*
-- 🧭 **Decisions log** *(to come)*
+- 🛠️ **[How-tos](How-tos)** — recipes for the things members do
+  regularly. Start with [How to apply for an STSM](How-to-apply-for-an-STSM).
+- 🧭 **[Decisions log](Decisions)** — substantive choices the
+  Action has taken, with the reasoning.
+- 📅 **[Meeting notes & agendas](Meetings)** — the running record
+  of MC and WG meetings.
+
+## Working groups
+
+The four scientific Working Groups, each with its own working space:
+
+- **[WG1 · Management & Coordination](WG1)** — Lead: Dr Moritz Weiss · Co-lead: Prof Filip Ejdus
+- **[WG2 · Framework Development](WG2)** — Lead: Dr John Helferich · Co-lead: Ms Alisa Kerschbaum
+- **[WG3 · Tools & Training](WG3)** — Lead: Dr Chiara Ruffa · Co-lead: Dr Silvia D'Amato
+- **[WG4 · Inclusion & Dissemination](WG4)** — Lead: Dr Revecca Pedi · Co-lead: Dr Šárka Kolmašová
+
+## Resources
+
+- 📰 **[Templates & press kit](Templates)** — funding-statement
+  boilerplate, attribution wording, brand colours, the
+  promotional poster.
+- 🔗 **[External resources](External-resources)** — curated list of
+  adjacent COST Actions, funding lines, journals, conferences,
+  datasets, and tools.
 
 ## How to contribute
 
@@ -79,4 +101,4 @@ Please follow the light conventions below:
 
 ---
 
-_Last reviewed: 2026-05-20 by AL_
+_Last reviewed: 2026-05-21 by AL_

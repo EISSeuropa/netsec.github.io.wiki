@@ -45,7 +45,13 @@ write it up here.
 
 ## Index of how-tos written
 
-*None yet. Add the first one above.*
+- [How to apply for an STSM](How-to-apply-for-an-STSM) — the full
+  walk-through for the Action's flagship mobility instrument:
+  eligibility, the e-COST application step-by-step, the host
+  invitation letter (with a model paragraph), what to do after
+  approval, the reporting requirement, and a list of common
+  pitfalls. ~5 minutes to read, 1–2 hours to complete an actual
+  application.
 
 <!-- When you add a new how-to, paste the link at the TOP of this
      section, like:
