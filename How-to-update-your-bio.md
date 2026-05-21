@@ -17,7 +17,9 @@ creating a duplicate.
 
 ## The process, in 30 seconds
 
-1. Go to the public **[join the network form](https://netsec-cost.eu/people.html#join)**.
+1. Go to the public **[join the network form](https://netsec-cost.eu/people.html#join)**. *Tip:* the **`+` button**
+   in the directory toolbar at the top of the page is a quick
+   jump to the form.
 2. Use the **same email address** you used the first time.
 3. Fill in **every field again** — including the ones you don't
    want to change. The form has no "leave unchanged" affordance;

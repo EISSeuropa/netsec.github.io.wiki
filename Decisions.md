@@ -55,6 +55,55 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-05-21 · Click-to-expand on compact directory cards
+
+**Context.** The directory at `/people/` now offers a *compact*
+view (denser grid, no bio, no contact icons). Compact cards
+visually invite a click but were doing nothing on click. We had
+six options for the affordance:
+
+1. Expand in place — clicked card grows to detailed form, siblings stay compact.
+2. Modal / sheet overlay — full card in a centred dialog.
+3. Sticky side panel (desktop) / bottom sheet (mobile).
+4. Deep-link to detailed mode for the whole grid.
+5. Hover preview on desktop, tap-action on mobile.
+6. Do nothing — compact is scanning-only.
+
+**Decision.** Ship **Option 1** now, **Option 3** later. The
+expand-in-place approach is the lowest-friction interaction we can
+ship today — no modal layer, no focus trap, no scroll lock — and
+covers the immediate need at a fraction of the engineering of a
+sticky panel.
+
+**Rationale.** Today, member count is in double digits; the
+"sticky panel" pattern shines when members actively browse the
+directory as a tool ("find someone from Greece who works on WG3"
+and skim a dozen profiles). At our current scale the in-place
+flip is plenty. The deferred upgrade is tracked at
+[Issue #72](https://github.com/EISSeuropa/netsec.github.io/issues/72)
+with explicit triggers to do the work (membership past ~150,
+layout-disruption complaints, free week).
+
+**Implementation notes.**
+
+- One CSS class (`.is-expanded` on a `.member-card`) reverts that
+  card's compact-mode overrides, leaving the rest of the grid
+  compact.
+- Click on the card body toggles expansion. Click on contact
+  icons (links / buttons) inside the card behaves as before.
+- Keyboard: cards become focusable in compact mode (`tabindex=0`),
+  Enter / Space expands, Esc collapses, and click-outside
+  collapses.
+- URL hash `#slug` mirrors the expanded card so the state is
+  shareable; deep-links to a member's slug auto-expand on load.
+- A new `+` button in the directory toolbar (next to the `?`
+  tour-trigger) smooth-scrolls to the join card and focuses the
+  CTA — the quickest path to "add my bio".
+
+**Revisit when.** Any one of the triggers in Issue #72 fires.
+
+**Who decided.** Site maintainer (AL).
+
 ## 2026-05-20 · Branch & tag protection via GitHub rulesets
 
 **Context.** The repo had grown to the point where a single

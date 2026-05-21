@@ -154,6 +154,23 @@ Coordinator.
 
 ## The website and the directory
 
+### How do I see the full bio of a member from compact view?
+
+The directory has two view modes: **detailed** (photo, role,
+affiliation, WG chips, bio, contact icons) and **compact** (a
+denser one-row layout with just the essentials, three across on
+a desktop). Switch between them with the small grid / list icons
+in the toolbar.
+
+In compact mode, **click any card** to expand it in place — the
+clicked card flips to its detailed form while the rest of the
+grid stays compact. Click outside the card, press *Esc*, or
+click another card to collapse it. The URL gets a `#slug` anchor
+so you can share a deep-link to a specific member's profile.
+
+For long-term browsing, a sticky side-panel pattern is planned
+(see Issue #72 in the repository).
+
 ### How is the directory on `/people/` different from the cost.eu listing?
 
 The cost.eu listing is a flat list of formally appointed MC
