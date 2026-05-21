@@ -55,6 +55,80 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-05-21 · Migrate FAQ and Glossary to the public site
+
+**Context.** The FAQ and Glossary were the two Wiki pages most
+likely to be wanted by people who never come to GitHub —
+prospective members, journalists asking what NetSec *is*, and
+academics encountering COST jargon for the first time. The Wiki is
+a fine working surface for members but a poor discoverability
+surface for everyone else. The maintainer also flagged a growing
+risk that the FAQ would drift between two surfaces (Wiki + site)
+if we tried to keep both authoritative.
+
+We considered four options:
+
+1. **Status quo.** FAQ + Glossary stay on the Wiki only.
+2. **Auto-mirror.** A GitHub Action renders the Wiki Markdown into
+   site HTML on every push.
+3. **Selective migration.** Move FAQ + Glossary to the public site
+   as the source of truth; everything else (meetings, decisions,
+   how-tos, WG pages, templates, lessons learned) stays on the
+   Wiki.
+4. **Full migration.** Bring the entire Wiki onto the public site.
+
+**Decision.** Option 3 — selective migration. Ship FAQ at
+`/faq.html` and Glossary at `/glossary.html` (EN / FR-beta /
+DE-beta). Wiki `FAQ.md` and `Glossary.md` become stubs pointing at
+the public URLs. Everything else stays on the Wiki.
+
+**Rationale.** Option 1 fails the discoverability criterion the
+maintainer raised explicitly. Option 2 multiplies the build
+surface — Markdown-to-HTML rendering with our existing
+glassmorphic design system means either ugly auto-output or a
+custom template; either way, debugging diverging surfaces would
+eat days. Option 4 conflates a *working space* with a *public
+brochure* — meeting notes, lessons learned, and the decisions log
+benefit from the Wiki's no-PR, edit-in-the-browser model, and they
+do not need to be SEO-indexed for the wider world. Option 3 picks
+the two pages where the audience tilts public, while keeping the
+members' working space intact.
+
+**Discovery surface.** To compensate for the FAQ and Glossary not
+being in the top nav (the nav is full at ten items), the home page
+gains:
+
+- a four-card *Find out more* grid at the end of the About section
+  (FAQ, Glossary, Press kit, members' Wiki);
+- a tinted *For NetSec members* strip between Outputs and Contact,
+  with two CTAs (*Open the Wiki* / *e-COST portal*) — MC reps and
+  WG participants do not drift to GitHub on their own and need
+  signposting;
+- footer links to FAQ and Glossary on every page, slotted between
+  Licensing and Press kit.
+
+**Implementation notes.**
+
+- New files: `faq.html` + FR/DE, `glossary.html` + FR/DE.
+- `data/i18n-state.json` gains entries for both pages × FR / DE.
+- `scripts/inject-seo.py` PAGES list extended with `faq` and
+  `glossary`; canonical, OG, Twitter Card, JSON-LD WebPage applied.
+- `sitemap.xml` adds the two new URLs with `hreflang` siblings;
+  `/sitemap.html` (and FR / DE) lists them in the *About &
+  policies* branch (plus *Press kit*, which had been missing).
+- Wiki `FAQ.md` and `Glossary.md` rewritten as short stubs that
+  link to the public URLs and explain how to suggest a new entry
+  (contact form or PR against the HTML).
+
+**Revisit when.** Any of: (a) the public FAQ exceeds ~30 Q&As and
+the single-page layout starts to bog down; (b) we add a fifth
+similar reference page and the *Find out more* grid grows past
+four cards; (c) a new nav slot opens up and we want to promote
+*About > FAQ* into a proper top-level dropdown.
+
+**Who decided.** Action Chair / site maintainer (proposed AL,
+agreed by Action Chair).
+
 ## 2026-05-21 · Click-to-expand on compact directory cards
 
 **Context.** The directory at `/people/` now offers a *compact*
