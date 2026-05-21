@@ -101,6 +101,43 @@ Awarding Coordinator (Dr Eliza Gheorghe) and her Co-Lead (Dr
 Chiara Libiseller) handle the assessment. Plan for a four- to
 six-week turnaround from submission to approval.
 
+### Why don't I see the grant I want on the e-COST portal?
+
+The e-COST portal is a general COST surface, not a NetSec-specific
+form. It **filters what each applicant sees by their profile**.
+Some examples:
+
+- **ITC Conference Grant** appears only to applicants affiliated
+  in an Inclusiveness Target Country.
+- **Young Researcher and Innovator Conference Grant (YRIG)**
+  appears only to applicants under 40 at the time of application.
+
+If a scheme listed on the [Grants page](https://netsec-cost.eu/grants.html)
+isn't visible on your e-COST dashboard, your profile doesn't make
+you eligible — that's by design, not a bug. STSM, Virtual Mobility,
+and Dissemination Conference Grants are visible to all applicants
+affiliated in a COST Member country or Near Neighbour Country.
+
+### Why might my grant application be rejected?
+
+Two common reasons:
+
+1. **The grant type is not in NetSec's Work and Budget Plan
+   (WBP).** The e-COST portal can offer grant types from other COST
+   programmes, and submitting one of those to NetSec results in a
+   rejection by the Grant Awarding Coordinator. The five schemes
+   on the [Grants page](https://netsec-cost.eu/grants.html) are the
+   only ones in NetSec's WBP. If you're in doubt about whether a
+   scheme is funded, ask before applying.
+2. **The eligibility criteria for the specific grant aren't met.**
+   These are spelled out on each grant card on the Grants page —
+   country of affiliation, accepted presentation, no double
+   funding, etc.
+
+The portal cannot be modified by the Action; we work within its
+general surface and rely on clear documentation here as the
+filter.
+
 ### When are calls open?
 
 STSMs are open year-round, subject to remaining budget for the
