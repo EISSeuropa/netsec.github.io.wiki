@@ -55,6 +55,26 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-05-22 · Stay on plain HTML; defer Eleventy adoption
+
+**Context.** The Indico-sync question (a programme grid on the ESSC 26 page, sourced from `indico.eiss-europa.com`) raised a structural fork: keep NetSec on plain HTML + Python generators, or adopt Eleventy/Nunjucks to mirror EISS more directly? The EISS design doc at [`EISSeuropa/EISSeuropa.github.io/docs/indico-programme-integration.md`](https://github.com/EISSeuropa/EISSeuropa.github.io/blob/master/docs/indico-programme-integration.md) is written to be transferable to NetSec, but the cleanest transfer assumes an Eleventy-shaped target.
+
+We compared the two stacks honestly. Plain HTML scales linearly per chrome change (e.g. PR #111 touched 35 files to correct the FR/DE beta-ribbon copy); Eleventy collapses those edits to a single include. Against that, Eleventy adds a Node toolchain, a build step before preview, a templating learning curve, and a layer between source and what's served. The drift checker (`scripts/check-i18n-drift.py`) has been carrying NetSec just fine — the cost of duplication is real but manageable, and the visual quality of the current site (gradient hero, glass UI, expand-in-place directory, search overlay) was built *on top of* the plain-HTML stack, not constrained by it. Output quality is a function of CSS + interaction design, not the templating engine.
+
+**Decision.** Stay on plain HTML + Python build-time generators (`scripts/inject-seo.py`, `scripts/build-search.sh`, `scripts/build-bio-search-stubs.py`) for now. The Indico-sync work proceeds without an Eleventy refactor — same shape as the existing generators: a Python script writes `data/indico.json`; rendering happens build-time via a separate generator or, for prototyping, at runtime via inline JS (the pattern already used for `data/bios.json`).
+
+**Rationale.** A switch to Eleventy is a large refactor (45 HTML files reshaped + a new Node dependency) for a single feature. Output quality wouldn't improve. The drift problem is real but tractable today. Three or four templating-heavy features in flight at once would shift the calculus — one Indico-sync doesn't.
+
+**Who decided.** Maintainer (Dr Arthur Laudrain), 22 May 2026.
+
+**Revisit when.** Any of:
+- Three or more templating-heavy features queued at once (e.g. publications listing + news feed + MC-plenary archive + programme grid).
+- Chrome-edit cadence exceeds one large multi-file PR per month for two consecutive months — the per-PR file-touch overhead becomes meaningful.
+- We're about to add a new locale (would be 60 files instead of 45).
+- The drift checker starts surfacing recurring misses that the team finds hard to keep up with.
+
+Until any of those trigger, the Eleventy question stays off the table. The EISS design doc remains the canonical reference if the question is reopened.
+
 ## 2026-05-21 · Migrate FAQ and Glossary to the public site
 
 **Context.** The FAQ and Glossary were the two Wiki pages most
