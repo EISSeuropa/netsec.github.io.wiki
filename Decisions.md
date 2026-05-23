@@ -55,6 +55,26 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-05-23 · Prefix all new CSS class families to avoid shadowing existing ones
+
+**Context.** While building the speaker-preview popover on the ESSC programme page (v1.6.0), the new container element was given the class `.member-card`. That was already the directory's main card class on `/people.html`, in continuous use since launch. The new popover rules (`position: fixed`, `width: 360px`, `box-shadow`, `overflow: hidden`) cascaded onto every directory card, stacked them all at the viewport's top-left, and broke the directory. The regression made it through code review because both rule blocks lived ~1500 lines apart in `assets/css/site.css` and neither author of either block looked at the other.
+
+A site-wide stylesheet without component-level scoping (no CSS Modules, no `<style scoped>`, no PostCSS namespace plugin) means every new class lives in the same namespace as every existing one. The lesson cost a deploy.
+
+**Decision.** Two-part guard.
+
+1. **Naming convention.** Every new component class family in `assets/css/site.css` gets a short feature prefix that scopes it visually and lexically. The popover container is `.essc-member-card`, its children are `.essc-member-card-*`. The ESSC programme grid is `.programme-*`. The roadmap timeline is `.rm-*`. The pattern matches what's already in place for `.rm-*` and `.programme-*`; the new rule is that *any* feature that owns more than one selector follows it. One-off utility classes (`.glass`, `.eyebrow`, `.lede`) stay flat — they're cross-cutting by design.
+
+2. **CI lint.** `scripts/check-css-class-collisions.py` runs on every PR that touches the stylesheet (`.github/workflows/css-class-collisions.yml`). It flags two patterns: a class declared as the sole-compound selector of two rule blocks more than 200 lines apart (heuristic for "different feature area"), and a BEM child `.foo-bar` declared >200 lines from the nearest `.foo`. The threshold catches the kind of mistake that caused the directory regression while letting legitimate theme variants (`.dark .foo` near `.foo`, `@media print` overrides, multi-class focus-visible groups) through. A `/* css-collision-allow: .my-class */` inline marker handles known-safe cross-cutting cases.
+
+**Rationale.** The naming convention is the lightweight half — costs nothing per PR, eliminates the class of bug by construction. The lint is the safety net for when the convention is forgotten. Together they replace the manual "did I check for collisions?" step with a mechanical one.
+
+The alternative (introduce a templating layer that supports scoped styles, e.g. Eleventy + PostCSS) was considered against the 22 May *Stay on plain HTML* decision and rejected for the same reasons listed there. A linter is cheaper than a build-stack migration.
+
+**Who decided.** Maintainer (Dr Arthur Laudrain), 23 May 2026, on the back of the v1.6.0 release.
+
+**Revisit when.** The lint produces a false-positive rate that exceeds maintainer patience (currently zero on `main`; two known-safe entries flagged and suppressed via inline marker). Or when the stylesheet grows past ~4000 lines and the 200-line threshold becomes noisy — at which point either the threshold gets re-tuned or the CSS gets split into per-feature files.
+
 ## 2026-05-22 · Stay on plain HTML; defer Eleventy adoption
 
 **Context.** The Indico-sync question (a programme grid on the ESSC 26 page, sourced from `indico.eiss-europa.com`) raised a structural fork: keep NetSec on plain HTML + Python generators, or adopt Eleventy/Nunjucks to mirror EISS more directly? The EISS design doc at [`EISSeuropa/EISSeuropa.github.io/docs/indico-programme-integration.md`](https://github.com/EISSeuropa/EISSeuropa.github.io/blob/master/docs/indico-programme-integration.md) is written to be transferable to NetSec, but the cleanest transfer assumes an Eleventy-shaped target.
