@@ -55,6 +55,42 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-05-24 · Daily Indico sync opens a pull request instead of pushing to main
+
+**Context.** `scripts/sync-indico.py` runs nightly at 03:45 UTC via `.github/workflows/sync-indico.yml`, refreshing `data/indico.json` with the latest ESSC programme. The original workflow committed the change directly to `main`. After the v1.6.0 launch the `protect-main` ruleset tightened to require all changes through a pull request with four passing checks; the next nightly sync hit `GH013: Repository rule violations found` and refused to push.
+
+**Decision.** Replace the direct push with `peter-evans/create-pull-request@v7`. The workflow opens (or updates) a PR on a stable branch `indico-sync/auto`, labels it `automated`, and enables auto-merge with squash. CodeQL still runs on the bot PR (a separate workflow that triggers on `pull_request` events), all four required checks complete, auto-merge fires, and the daily cadence stays hands-free.
+
+**Rationale.** The alternative (carve out a ruleset bypass for the workflow identity, or run the script under a personal access token with admin bypass) was rejected: the bypass would weaken the same guarantee the ruleset exists to provide. The PR-based flow puts the bot through the same gates as a human, which is the right default for a workflow that writes to a public-facing data file. Tested with a manual `workflow_dispatch` — PR opened, checks passed, auto-merged at 12:14 UTC the same day.
+
+**Who decided.** Maintainer (Dr Arthur Laudrain), 24 May 2026, in the v1.6.1 release window.
+
+**Revisit when.** The bot starts producing PRs too noisy to auto-merge (eg. recurring spurious changes that aren't no-ops), or `GITHUB_TOKEN`-opened PRs stop triggering the CodeQL workflow. Tracking issue [#161](https://github.com/EISSeuropa/netsec.github.io/issues/161) closed once the path was validated.
+
+## 2026-05-24 · Link events.json to Indico via `indicoEventId` instead of deriving it
+
+**Context.** ESSC dates and title were duplicated across two data files: `data/indico.json` (refreshed daily from Indico) and `data/events.json` (hand-curated, drives `calendar.ics` and the home-page "upcoming event" banner). A maintainer who fixed a typo on Indico had no mechanical reminder to fix `events.json`. The live programme and the .ics feed could silently disagree.
+
+**Decision.** Add an opt-in `indicoEventId` field to entries in `data/events.json`. On every sync, `_patch_events_json()` walks events.json, looks up each linked entry in the fresh Indico payload, and overwrites a tight allow-list of fields (`summary`, `start`, `end`). Hand-curated fields (`description`, `location`, `url`, `categories`) stay untouched. After patching, `_regenerate_calendar()` rebuilds `calendar.ics` so the drift CI check stays green.
+
+**Rationale.** Three options were on the table: (A) a CI drift check that fails the PR but doesn't fix anything, (B) the link-field auto-patch above, (C) a refactor that drops `events.json` entirely and derives Indico-tracked entries from `indico.json` with a separate `events-supplemental.json` for non-Indico items. Option B was picked because it solves the immediate drift problem in ~50 lines without touching any consumer (calendar generator, banner JS, news cards), and because `location` is hand-curated with a richer postal address than Indico exposes (`Stockholm University, Frescativägen, 114 19 Stockholm` vs. `Stockholm University`). Option C is the right long-term shape and is tracked in [#170](https://github.com/EISSeuropa/netsec.github.io/issues/170); it will get picked up when a second Indico-tracked event lands in `events.json` and the duplication is felt twice.
+
+**Who decided.** Maintainer (Dr Arthur Laudrain), 24 May 2026.
+
+**Revisit when.** A second Indico-tracked event joins `events.json` (the duplication is felt twice and the refactor pays off), Indico starts exposing the fuller copy we hand-curate today (the overlay layer collapses), or we do a broader rebuild of the home-page events surface for v1.8.0 Phase 2 IA work.
+
+## 2026-05-24 · Update `[Unreleased]` in CHANGELOG per PR, not at release time
+
+**Context.** When v1.6.1 was being prepared, the `[Unreleased]` block in `CHANGELOG.md` was empty even though eleven user-visible PRs had merged since v1.6.0. Reconstructing the batch from `git log` plus PR titles is a 30-minute exercise; details (which files, which user-facing surfaces, which follow-up issues) are easy to miss when read back cold. The pattern was set to repeat for every release.
+
+**Decision.** Every PR that ships a user-visible change adds at least one bullet under `[Unreleased]` → `#### Added` / `#### Changed` / `#### Fixed` in the same PR. Exempt: dependabot / Renovate PRs, the automated `indico-sync/auto` data refresh, and any internal-only commit (docs refresh, CI tooling, working-tree hygiene). Captured as a sub-rule under §4 in `CLAUDE.md` so the next maintainer inherits the habit. Cutting a release reduces to: read `[Unreleased]`, decide on the title, `scripts/release.sh`.
+
+**Rationale.** The alternative is the status quo — let `[Unreleased]` accrue empty, write it at release time. The cost of in-PR maintenance is one bullet per PR (call it 30 seconds). The cost of reconstruction is on the order of half an hour per release. Over 10 releases per year, the in-PR pattern saves about 4 hours and avoids the omissions that come with cold reading.
+
+**Who decided.** Maintainer (Dr Arthur Laudrain), 24 May 2026.
+
+**Revisit when.** The rule produces friction visible enough to slow PR throughput, or a release where the bullets-as-they-land approach produces an `[Unreleased]` so chaotic that a release-time rewrite happens anyway.
+
 ## 2026-05-23 · Prefix all new CSS class families to avoid shadowing existing ones
 
 **Context.** While building the speaker-preview popover on the ESSC programme page (v1.6.0), the new container element was given the class `.member-card`. That was already the directory's main card class on `/people.html`, in continuous use since launch. The new popover rules (`position: fixed`, `width: 360px`, `box-shadow`, `overflow: hidden`) cascaded onto every directory card, stacked them all at the viewport's top-left, and broke the directory. The regression made it through code review because both rule blocks lived ~1500 lines apart in `assets/css/site.css` and neither author of either block looked at the other.
