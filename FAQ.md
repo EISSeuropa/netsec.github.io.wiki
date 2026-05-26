@@ -33,3 +33,7 @@ Two paths, both fine:
 - [How-tos](How-tos) — index of working-knowledge pages that stay on
   the Wiki because they are members-facing rather than
   community-facing.
+
+---
+
+*Last reviewed: 2026-05-26 by AL · Stub confirmed to still point at the public site at <https://netsec-cost.eu/faq.html>.*

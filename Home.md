@@ -85,7 +85,12 @@ Please follow the light conventions below:
   it across, or the two will drift.
 - **Sign decisions and meeting notes** with date and initials.
 - **Page footer**: end each page with `_Last reviewed: YYYY-MM-DD by
-  XX_` so stale pages are visibly stale.
+  XX_` so stale pages are visibly stale. The release-time five-point
+  cross-check (see [CLAUDE.md §5](https://github.com/EISSeuropa/netsec.github.io/blob/main/CLAUDE.md)
+  uses these footers to identify pages overdue for review;
+  pages without one are invisible to the cross-check and accumulate
+  drift silently. If you edit a page, refresh the date even when
+  the change is small.
 
 ## What does *not* belong here
 
@@ -101,4 +106,4 @@ Please follow the light conventions below:
 
 ---
 
-_Last reviewed: 2026-05-21 by AL_
+_Last reviewed: 2026-05-26 by AL_

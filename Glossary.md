@@ -31,3 +31,7 @@ Two paths, both fine:
 - [Onboarding](Onboarding) — the step-by-step for newly appointed
   MC reps.
 - [How-tos](How-tos) — index of working-knowledge pages.
+
+---
+
+*Last reviewed: 2026-05-26 by AL · Stub confirmed to still point at the public site at <https://netsec-cost.eu/glossary.html>.*

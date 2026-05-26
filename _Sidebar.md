@@ -11,6 +11,11 @@
 - [Decisions log](Decisions)
 - [How-tos](How-tos)
 
+**ESSC 2026 (9–12 June)**
+- [Member orientation](ESSC-2026-member-orientation)
+- 🌐 [Public programme](https://netsec-cost.eu/essc-2026.html)
+- 📋 [Indico event](https://indico.eiss-europa.com/event/22/)
+
 **Working groups**
 - [WG1 · Management & Coordination](WG1)
 - [WG2 · Framework Development](WG2)
