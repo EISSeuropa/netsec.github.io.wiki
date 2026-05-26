@@ -55,6 +55,48 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-05-25 · Indico Bearer-token writes unlocked by the admin flag on the bot user, not by token scope
+
+**Context.** `INDICO_WRITE_TOKEN` is a Personal Access Token issued under a bot account on `indico.eiss-europa.com`. The read side (`scripts/sync-indico.py`) has been working against `/export/*` for months; the write side (`scripts/indico_patch.py`, for fix-plans like session renames or affiliation corrections) was newly being added in PR #211 of the v1.8.0 cycle. Every probe against `/event/<id>/manage/*` returned `HTTP 403`, with `Vary: Cookie`, a fresh `Set-Cookie` header, and no `WWW-Authenticate`. The pattern matched what an anonymous session looks like, which read as "Bearer auth is being ignored on these routes".
+
+Four probe rounds walked the permission ladder. Read-only scope on the bot's PAT: 403. Scope upgraded to `full:everything` plus every other available box ticked (`Classic API (read only)` + `(write only)`, `Event registrants`, `Everything (all methods)` + `(only GET)`, `User information (read only)`): identical 403. We then tried admin promotion on the bot user account itself, separate from the token.
+
+**Decision.** Set the **admin** flag on the bot user account on Indico. That single change flipped all `/event/<id>/manage/*` endpoints to `200 OK` (session-modify returns the wtforms `{html, js}` payload, contribution REST OPTIONS reports `PATCH, DELETE`, the `/edit` wtforms endpoints accept `POST`). The token scope and shape did not change. The "anonymous-session 403 with `Vary: Cookie`" pattern was Indico's standard auth-then-permission flow, falling through to the public render path when the authenticated user lacked management permission. Documented as the operational precondition in `docs/indico-patch.md`; every Indico write tool (the existing read-only `sync-indico.py` stays as-is, the new `indico_patch.py`, the new `indico_clean_duplicate.py`) inherits this requirement.
+
+**Rationale.** The two credible alternatives were OAuth and a scope expansion. OAuth would have meant a per-event admin or category-manager role on the bot, which is closer to the principle of least privilege than the global admin flag. We rejected it because (a) the COST event series we manage is wholly under our control, so the global flag does not actually expand the bot's reach beyond what we already have, and (b) OAuth would have required an external authorization endpoint and a token-refresh dance that the script-driven workflow does not naturally fit. Scope expansion does not unlock these routes at all, which is the finding the four probe rounds nailed down. The admin flag is the simplest credential shape that works, and the bot's blast radius is limited by the fact that `INDICO_WRITE_TOKEN` lives only as a GitHub Actions secret and is never available locally.
+
+**Who decided.** Maintainer (Dr Arthur Laudrain), 25 May 2026.
+
+**Revisit when.** Indico either (a) ships per-route token scopes that map to the management API surface, at which point we drop the bot's admin flag and switch to a scoped token, or (b) deprecates the cookie-session fallback on `/manage/*` and returns a proper `401 + WWW-Authenticate` for unauthenticated requests, at which point the next round of probing becomes a five-minute exercise instead of four PRs. Tracking issue [#210](https://github.com/EISSeuropa/netsec.github.io/issues/210) carried the investigation; closed once `indico_patch.py` was un-parked.
+
+## 2026-05-25 · Dual-`<img>` dark-mode logo over `<picture media="prefers-color-scheme: dark">`
+
+**Context.** The v1.8.0 brand deployment shipped two header logo lockups, a light variant on coloured + white backgrounds (`netsec-lockup-primary.png`) and a white variant on dark backgrounds (`netsec-lockup-white.png`). The obvious shape for swapping between them is a single `<picture>` element with a `<source media="(prefers-color-scheme: dark)">` and a default `<img>`: idiomatic, well-supported, and zero JavaScript. The site's theme toggle, however, is JS-controlled. A floating button writes `.dark` to `<html>` on click and persists the choice in `localStorage`; the OS `prefers-color-scheme` only matters as the initial default before the user overrides it.
+
+If we used `<picture media="prefers-color-scheme: dark">`, the logo would track the OS while every other surface tracks the `.dark` class. A visitor on a light OS who flipped the page to dark would see the dark page chrome with the light-background logo embedded in it.
+
+**Decision.** Ship two `<img>` elements in parallel, both in the DOM at all times, with CSS toggling visibility off the `.dark` class. Default state hides the dark variant; `html.dark` reveals it and hides the light variant; the existing `.dark` selectors already cover the rest of the page styling, so the logo just rides along. On viewports below 700 px, both lockups hide and a third `<img>` (`netsec-mark.png`, 32×32 mark only) replaces them so the header has room for the hamburger, language switcher, and theme toggle.
+
+**Rationale.** The cost is a small bandwidth overhead: the browser downloads both light and dark lockup PNGs even though only one renders. At 14 kB and 12 kB respectively the overhead is sub-perceptible on any modern connection, and both files are HTTP-cached after first load so it's a one-time hit per visit. CSS `filter: invert()` was also considered as a single-asset alternative but rejected outright because it destroys the petal gradient that is the brand's defining element. A single `<picture>` with a JS-coordinated `<source>` swap was considered too: workable but adds runtime complexity (the theme-toggle now needs to know about the logo's source set), where the dual-`<img>` form keeps the swap declarative in CSS.
+
+**Who decided.** Maintainer (Dr Arthur Laudrain), 25 May 2026.
+
+**Revisit when.** The site adopts a different theming primitive than the `.dark` class (e.g. a CSS variable cascade keyed off `prefers-color-scheme` directly, with the toggle writing a custom property override), at which point the `<picture>` form lines up naturally and the dual-`<img>` becomes redundant. Or when the bandwidth cost matters because the lockup PNGs grow significantly heavier than the current 12-14 kB pair.
+
+## 2026-05-25 · Duplicate Indico's ESSC 2026 event for ESSC 2027 and selectively clean inherited content
+
+**Context.** Each year's European Security Studies Conference runs as its own Indico event. ESSC 2026 (event 22 on `indico.eiss-europa.com`) was itself created by duplicating ESSC 2025, which carried over a useful config payload (abstract submission types, review workflow, custom fields, role assignments, registration form, theme, important dates) but also carried the previous year's contributions and sessions. The friendly-ID counter on contributions did not reset, so ESSC 2026's first new abstract landed as #198 rather than #1.
+
+Looking ahead to ESSC 2027, the same question came up: duplicate from ESSC 2026, or create cleanly from scratch and reconfigure?
+
+**Decision.** Duplicate ESSC 2026 to create ESSC 2027, then immediately run `scripts/indico_clean_duplicate.py` to remove inherited contributions and sessions while leaving configuration intact. The cleanup script lists inherited content via the read API and selectively `DELETE`s it via the management API; a hardcoded `PROTECTED_EVENTS` allow-list refuses to touch ESSC 2026 unless `--force` is passed; dry-run is the default and explicit `--delete <category>` is required per content type, with no "delete everything" shortcut.
+
+**Rationale.** Reconfiguring an Indico event from scratch is hours of clicking through forms (the abstract submission types alone are seven distinct forms with named-field sets that took us a week to settle on for ESSC 2025); we picked duplicate-and-clean to preserve that investment. The cost is the friendly-ID counter problem, which we resolve mechanically with the cleanup script rather than ask submitters to live with #342 as their first abstract. Whether deleting records actually resets the counter is the open question for the first real apply against ESSC 2027 (Indico's `friendlyId` allocation on a thinned event is undocumented and the probe rounds did not get to confirm it end-to-end). If the counter does not reset, the fallback is to create ESSC 2027 fresh and accept the configuration re-entry cost; the cleanup tool still has standalone value for mid-year cleanup of accidentally-copied content.
+
+**Who decided.** Maintainer (Dr Arthur Laudrain), 25 May 2026.
+
+**Revisit when.** The first ESSC 2027 prep apply confirms or refutes whether deletion resets `friendlyId`. If it refutes, this entry gets a follow-up reversing the recommendation to "create fresh, accept the reconfiguration cost" and the cleanup tool becomes a general-purpose tidy rather than the ESSC-N to ESSC-N+1 mechanism. Tracking issue [#210](https://github.com/EISSeuropa/netsec.github.io/issues/210) carried the design conversation; one open ID-namespace subtlety on contribution REST `PATCH` is still pending live validation.
+
 ## 2026-05-24 · Daily Indico sync opens a pull request instead of pushing to main
 
 **Context.** `scripts/sync-indico.py` runs nightly at 03:45 UTC via `.github/workflows/sync-indico.yml`, refreshing `data/indico.json` with the latest ESSC programme. The original workflow committed the change directly to `main`. After the v1.6.0 launch the `protect-main` ruleset tightened to require all changes through a pull request with four passing checks; the next nightly sync hit `GH013: Repository rule violations found` and refused to push.
