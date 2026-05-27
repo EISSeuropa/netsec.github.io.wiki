@@ -10,6 +10,7 @@
 - [Meeting notes & agendas](Meetings)
 - [Decisions log](Decisions)
 - [How-tos](How-tos)
+- [Founding contributors tracker](Founding-contributors-tracker)
 
 **ESSC 2026 (9–12 June)**
 - [Member orientation](ESSC-2026-member-orientation)
