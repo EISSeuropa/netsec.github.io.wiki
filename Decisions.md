@@ -55,6 +55,30 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-05-28 · Render home-page event and news cards from JSON at runtime, keep hand-coded HTML as fail-soft fallback
+
+**Context.** The home-page event cards (and the parallel news cards) were hand-authored HTML across three locales — `index.html`, `index.fr.html`, `index.de.html`. The same events also lived structurally in `data/events.json` to power `/calendar.ics`. Two-place authorship had already produced visible drift (the home page once carried an "applications open" CTA for the Summer School after applications had actually closed; PR #248 papered it over by hand). v1.9.0 needed to close this drift class for both event and news cards.
+
+**Decision.** Both event and news cards render at runtime via inline JS that reads `data/events.json` and `data/news.json`. The hand-coded HTML in each home page stays in place as a fail-soft fallback; the renderer empties the target container and rebuilds the cards on success. JSON schema carries `{en, fr, de}` blocks for every locale-specific field.
+
+**Rationale.** Three options were live: (a) runtime render via inline JS (chosen); (b) build-time render via a Python script that writes the HTML in-place at sync time; (c) leave the cards hand-coded and add only the data layer. (b) wins on SEO and works without JS but is heavier — needs a CI hook on every `events.json` / `news.json` edit and a build artefact in the deploy pipeline. The site has no build step today by deliberate choice ([2026-05-22 entry](Decisions#2026-05-22--stay-on-plain-html-defer-eleventy-adoption) — *Stay on plain HTML; defer Eleventy adoption*); introducing one for two card lists isn't the right trigger. (a) mirrors the established pattern on `people.html` (directory), `essc-2026.html` (programme), `about.html` (founding cohort) so the codebase remains uniform. (c) was rejected: it left the data layer existing without consuming it, which is the worst of both worlds. The fail-soft fallback means a `data/events.json` parse error or fetch failure still leaves visitors with a coherent page rather than an empty section.
+
+**Who decided.** Maintainer (APB), v1.9.0 Phase 0 scope discussion. [#249](https://github.com/EISSeuropa/netsec.github.io/issues/249).
+
+**Revisit when.** The first time a non-JS visitor reports a missing card section. Or if we adopt a build step for unrelated reasons (Eleventy, Hugo, etc.) — at that point (b) becomes cheap.
+
+## 2026-05-28 · Per-card *Add to calendar* dropdown reparents to `<body>` to escape `.glass` stacking context
+
+**Context.** v1.9.0 Phase 2 added an *Add to calendar* dropdown on each home-page event card (Google / Outlook / Apple webcal / direct `.ics`). First implementation absolutely-positioned the menu inside the card with `z-index: 20`. The menu rendered fine but was visually occluded by the next card down (only the first menu item — "Google Calendar" — was visible, the rest hidden).
+
+**Decision.** On first open, the renderer reparents the menu element to `<body>` and pins it with `position: fixed` against the trigger's `getBoundingClientRect()`. Page scroll / window resize close the menu rather than tracking the trigger.
+
+**Rationale.** Root cause was a CSS stacking-context trap: `.event-card` carries `.glass` → `backdrop-filter`, which per W3C spec creates a new stacking context. A `z-index: 20` absolute child stays inside that context, and the NEXT card's own backdrop-filter context can render above it. Four fixes considered: (a) bump z-index higher (doesn't escape the parent context); (b) drop `backdrop-filter` from `.glass` (defeats the visual design); (c) native Popover API with anchor positioning (Chrome 125+ only — Firefox / Safari still partial); (d) body-portal with JS-computed coords (chosen). (d) escapes every parent stacking context cleanly, works in all browsers, and mirrors the pattern already in the codebase for the ESSC member-preview popover ([2026-05-23 entry](Decisions#2026-05-23--prefix-all-new-css-class-families-to-avoid-shadowing-existing-ones) era). The scroll-close-rather-than-track choice avoids reflow churn and matches every other popover dismissal on the site.
+
+**Who decided.** Maintainer (APB), surfaced via screenshot review of the v1.9.0 Phase 3 PR (#261); fix landed in PR #262.
+
+**Revisit when.** If CSS Anchor Positioning ships in Firefox + Safari at stable and we hit two or more popovers that would benefit from a uniform pattern, revisit a migration to the native Popover API + `position-anchor`.
+
 ## 2026-05-25 · Indico Bearer-token writes unlocked by the admin flag on the bot user, not by token scope
 
 **Context.** `INDICO_WRITE_TOKEN` is a Personal Access Token issued under a bot account on `indico.eiss-europa.com`. The read side (`scripts/sync-indico.py`) has been working against `/export/*` for months; the write side (`scripts/indico_patch.py`, for fix-plans like session renames or affiliation corrections) was newly being added in PR #211 of the v1.8.0 cycle. Every probe against `/event/<id>/manage/*` returned `HTTP 403`, with `Vary: Cookie`, a fresh `Set-Cookie` header, and no `WWW-Authenticate`. The pattern matched what an anonymous session looks like, which read as "Bearer auth is being ignored on these routes".
