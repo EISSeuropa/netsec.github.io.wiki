@@ -56,14 +56,29 @@ Provisional agenda: ...
 
 ## Index
 
-*No meetings recorded yet. Add the first one above.*
+Recorded meetings (most recent at the top). The Core Group meets approximately every two months as a *JourFix* (a fixed-cadence working session); the Management Committee meets less often, with its inaugural plenary scheduled for 18 September 2026.
 
-<!-- When adding a new meeting, paste the link at the TOP of this
-     section, like:
+### Forthcoming
 
-     - [WG2 kick-off · 14 September 2026](Meeting-2026-09-14-WG2-kickoff)
+- **2026-09-18 · Inaugural Management Committee plenary** (also on the public roadmap and the home-page event banner).
+- **2026-09-18 · Core Group JourFix** (back-to-back with the MC plenary).
+- **2026-09-08 to 11 · NetSec ITC Conference** (Inclusiveness Target Country Conference Grant).
+- **2026-09-04 · Policy workshop** (topic + format TBC).
+
+### Past
+
+- **2026-05-07 · Core Group JourFix** *(notes pending; minutes to be added)*.
+- **2026-03-06 · Core Group JourFix** *(notes pending; minutes to be added)*.
+- **2026-01-09 to 21 · Core Group JourFix** *(notes pending; this was the founding-week working window through January, distinct from the regular cadence)*.
+
+The COST Action started on 10 October 2025, so the January 2026 entry above marks the first sustained Core Group cadence after the launch period.
+
+<!-- When adding a new meeting, paste the link at the TOP of the
+     relevant subsection, like:
+
+     - **2026-09-14 · WG2 kick-off** → [Meeting-2026-09-14-WG2-kickoff](Meeting-2026-09-14-WG2-kickoff)
 -->
 
 ---
 
-*Last reviewed: 2026-05-20 by AL*
+*Last reviewed: 2026-05-27 by AL · Past Core Group entries seeded from the official Action event ledger; minutes pending.*
