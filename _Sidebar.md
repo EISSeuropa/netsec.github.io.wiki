@@ -9,6 +9,7 @@
 **Working life**
 - [Meeting notes & agendas](Meetings)
 - [Decisions log](Decisions)
+- [Pending confirmations](Pending-confirmations)
 - [How-tos](How-tos)
 - [Founding contributors tracker](Founding-contributors-tracker)
 
