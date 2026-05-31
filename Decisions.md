@@ -55,6 +55,30 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-05-31 · One anchored Working Groups page rendered from cost.eu, not four pages or a tabbed view
+
+**Context.** The site surfaced MC statistics throughout but did nothing with Working-Group data beyond the per-bio WG pills. The four WGs had no home for their objectives, leadership, members, or activities. cost.eu is the authoritative source for WG membership and leadership but lags three to four days behind reality, so any solution had to avoid hand-maintained copies.
+
+**Decision.** A single page, `/working-groups.html` (with FR and DE), with `#wg1`..`#wg4` anchored sections. Leadership and the full membership render at runtime from a new `data/wg.json` surface the weekly cost.eu sync writes. The Memorandum-of-Understanding titles are adopted across the whole site.
+
+**Rationale.** Three layouts were live: (a) one page with anchored sections (chosen), (b) four separate pages, (c) a tabbed single page. (a) keeps the four groups comparable on one scroll, gives the global nav a single URL to point at, and matches the render-from-JSON pattern already used on the directory, the ESSC programme, and the home page. (b) fragments navigation and multiplies the pages to translate. (c) hides three groups behind a click and is worse for deep-linking and SEO. Sourcing from `data/wg.json` (written by the cost.eu sync alongside the existing bios and WG-map surfaces) makes the page zero-maintenance: one leadership or membership change on the COST directory propagates to the page, the home cards, the About leadership, and the directory filter with no hand-edit.
+
+**Who decided.** Maintainer (APB), v1.10.0. [#378](https://github.com/EISSeuropa/netsec.github.io/issues/378).
+
+**Revisit when.** A WG's membership grows large enough that the expandable card grid is unwieldy (this is the *sticky directory side panel* under-watch item), or the four groups diverge enough in purpose to warrant separate pages.
+
+## 2026-05-31 · Roadmap marks the next release "In progress" presentationally, not in the static markup
+
+**Context.** The next incoming release should read as active on the public roadmap rather than sitting as "Planned". But the static card class (`rm-entry planned`) is exactly what `promote-roadmap.py` looks for at release time to flip the card to "Shipped".
+
+**Decision.** `assets/js/roadmap-progress.js` promotes the first still-planned version card to "In progress" at render. The static markup stays `class="rm-entry planned"`. The promotion is presentational only.
+
+**Rationale.** Two options: (a) flip the static class to `in-progress` in the HTML, (b) flip it in JS at render (chosen). (a) would break the release tooling, which scans for the `planned` card to promote, and would need a manual edit every cycle. (b) is systematic: whichever card is next-up promotes itself, so a shipped release automatically hands the badge to the following one with no per-release edit, and the static class the tooling depends on never moves. It fails soft, a no-JS visitor sees "Planned".
+
+**Who decided.** Maintainer (APB), v1.10.0.
+
+**Revisit when.** The roadmap ever needs a genuinely persistent in-progress state (for example a release that stalls mid-cycle) that should survive in the static HTML and the GitHub Release snapshot.
+
 ## 2026-05-28 · Render home-page event and news cards from JSON at runtime, keep hand-coded HTML as fail-soft fallback
 
 **Context.** The home-page event cards (and the parallel news cards) were hand-authored HTML across three locales — `index.html`, `index.fr.html`, `index.de.html`. The same events also lived structurally in `data/events.json` to power `/calendar.ics`. Two-place authorship had already produced visible drift (the home page once carried an "applications open" CTA for the Summer School after applications had actually closed; PR #248 papered it over by hand). v1.9.0 needed to close this drift class for both event and news cards.
