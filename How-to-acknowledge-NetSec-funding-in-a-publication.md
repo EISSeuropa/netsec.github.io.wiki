@@ -1,9 +1,9 @@
 # How to acknowledge NetSec funding in a publication
 
-If your work was supported in any way by NetSec — a Short-Term
+If your work was supported in any way by NetSec, a Short-Term
 Scientific Mission, a training school, a conference grant, a working-
 group collaboration, or a substantial intellectual contribution from
-the network — your publication needs to acknowledge that. This is a
+the network, your publication needs to acknowledge that. This is a
 COST contractual requirement, not a courtesy, and the wording is
 fixed.
 
@@ -12,9 +12,9 @@ length that fits, and you're done.
 
 ## The three forms
 
-### Full form — for publications, deliverables, reports
+### Full form, for publications, deliverables, reports
 
-> This work is based upon work from COST Action CA24154 NetSec —
+> This work is based upon work from COST Action CA24154 NetSec:
 > Networking European Security Knowledge, supported by COST
 > (European Cooperation in Science and Technology). COST is a
 > funding agency for research and innovation networks. Our Actions
@@ -24,10 +24,10 @@ length that fits, and you're done.
 > **Funded by the European Union.**
 
 Place this in the **Acknowledgements** section of an article, a
-working paper, a thesis, or a formal report. Verbatim — the wording
+working paper, a thesis, or a formal report. Verbatim, the wording
 is dictated by COST.
 
-### Short form — for slide footers, posters, social posts
+### Short form, for slide footers, posters, social posts
 
 > Supported by COST Action CA24154 NetSec, funded by the European
 > Union.
@@ -36,7 +36,7 @@ Use this on talk-end credit slides, on a poster footer, in a
 LinkedIn / X post announcing your output, and anywhere else where
 the full paragraph would dominate.
 
-### One-line credit — for figure captions, inline mentions
+### One-line credit, for figure captions, inline mentions
 
 > NetSec · COST Action CA24154 · Funded by the European Union.
 
@@ -65,7 +65,7 @@ it**. Over-attribution is harmless; under-attribution is a problem.
 Where a logo strip is appropriate (slide footers, poster sessions,
 event handouts), include all three:
 
-1. The **NetSec letter-mark** — the gradient *NS* square.
+1. The **NetSec letter-mark**: the gradient *NS* square.
 2. The **COST corporate logo**.
 3. The **EU emblem** with the *"Funded by the European Union"* line
    to its right.
@@ -80,7 +80,7 @@ canonical source.
 If you need to cite the Action in a bibliography (e.g. for a working
 paper that emerged from NetSec activity), the canonical reference is:
 
-> **COST Action CA24154** — Networking European Security Knowledge
+> **COST Action CA24154**: Networking European Security Knowledge
 > (NetSec). 2025–2029. <https://www.cost.eu/actions/CA24154/>
 
 The website's own MIT/CC BY 4.0 reuse terms are documented at
@@ -105,7 +105,7 @@ co-author on a paper that appeared in *European Security* in March
 > possible by a Short-Term Scientific Mission from COST Action
 > CA24154 NetSec, hosted at [host institution] in May 2026.*
 >
-> *This work is based upon work from COST Action CA24154 NetSec —
+> *This work is based upon work from COST Action CA24154 NetSec:
 > Networking European Security Knowledge, supported by COST
 > (European Cooperation in Science and Technology). … [full form] …
 > **Funded by the European Union.***
@@ -115,4 +115,4 @@ boilerplate. Both belong.
 
 ---
 
-*Last reviewed: 2026-05-21 by AL*
+*Last reviewed: 2026-06-03 by AL*

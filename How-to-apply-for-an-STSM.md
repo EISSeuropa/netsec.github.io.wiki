@@ -23,7 +23,7 @@ on the [cost.eu Action page](https://www.cost.eu/actions/CA24154/)),
 your host must be in a **different country** from yours, and your
 work must clearly contribute to NetSec's Memorandum of Understanding.
 You do not need to be a Management Committee member or even a formal
-Working Group participant — just an active researcher whose work is
+Working Group participant, just an active researcher whose work is
 relevant.
 
 ECIs (Early Career Investigators, within ~8 years of PhD) are
@@ -37,7 +37,7 @@ narrative.
    not cold-application events; they work best when there is an
    existing line of dialogue and a concrete piece of joint work to
    pursue. The [Network directory](https://netsec-cost.eu/people.html)
-   is the natural starting point — search by working group or by
+   is the natural starting point, search by working group or by
    topic keyword.
 2. **Agree dates, scope, and outputs informally first.** Don't put
    anything into e-COST until your host has confirmed: (a) the
@@ -46,7 +46,7 @@ narrative.
 3. **Check your home institution's rules on outgoing visits.** Some
    institutions require leave / mobility approval; most do not for
    short stays. Universiteit Leiden (the Grant Holder) does **not**
-   need to clear your home approval — that's on you.
+   need to clear your home approval, that's on you.
 4. **Note that the STSM is reimbursed, not pre-paid.** You travel,
    you pay, then you submit receipts and the grant reimburses up to
    the cap. Cap depends on country-pair travel distance and length
@@ -62,7 +62,7 @@ Otherwise, register with your institutional email.
 
 ### 2. Find NetSec on your dashboard · 2 minutes
 
-Confirm that **CA24154 — NetSec** appears in your *My COST →
+Confirm that **CA24154, NetSec** appears in your *My COST →
 Activities* list. If it doesn't, you're not yet attached to the
 Action; ask the Action Chair (Dr Moritz Weiss) or the Grant Awarding
 Coordinator (Dr Eliza Gheorghe) to add you, **then come back**.
@@ -85,7 +85,7 @@ You'll land on a form. The fields, in order:
 
 A signed letter from your host on institutional letterhead, naming
 you, the dates, and the work you'll do. One page is enough. Send
-your host a draft for them to sign — they appreciate not having to
+your host a draft for them to sign, they appreciate not having to
 write it from scratch. A model paragraph:
 
 > *"I am pleased to invite [Name], [position] at [home institution],
@@ -99,7 +99,7 @@ write it from scratch. A model paragraph:
 
 ### 5. Attach your CV · 10 minutes
 
-A short academic CV is enough — two to four pages. Recent
+A short academic CV is enough, two to four pages. Recent
 publications, current affiliation, prior STSMs if any.
 
 ### 6. Submit · 1 minute
@@ -113,7 +113,7 @@ Grant Holder (Universiteit Leiden) for the formal contract.
 ### Review (1–2 weeks)
 
 The Grant Awarding Coordinator may come back with questions or with
-a suggestion to refine the work plan. Respond promptly — turnaround
+a suggestion to refine the work plan. Respond promptly, turnaround
 matters.
 
 ### Approval (1–2 weeks)
@@ -152,7 +152,7 @@ Grant Holder issues the reimbursement.
   start, push the start date.
 - **Hotel without itemised receipt.** Many hotels send only a
   credit-card stub by default. Ask for an itemised invoice (showing
-  the per-night rate, dates, and your name) at check-out — once
+  the per-night rate, dates, and your name) at check-out, once
   you've left, getting one back is much harder.
 - **No co-signature on the report.** Universiteit Leiden won't
   release reimbursement until your host has signed the final
@@ -164,8 +164,8 @@ Grant Holder issues the reimbursement.
 Funding statement to include in any output produced during or
 arising from the STSM:
 
-> Supported by COST Action CA24154 NetSec — Networking European
-> Security Knowledge — through a Short-Term Scientific Mission,
+> Supported by COST Action CA24154 NetSec: Networking European
+> Security Knowledge, through a Short-Term Scientific Mission,
 > funded by the European Union.
 
 Long and short forms of the funding statement, with copy-paste
@@ -173,4 +173,4 @@ text, are on the [Templates & press kit page](Templates).
 
 ---
 
-*Last reviewed: 2026-05-21 by AL · Replaces the cold-start hand-holding via email that the maintainer has been doing through May 2026.*
+*Last reviewed: 2026-06-03 by AL · Replaces the cold-start hand-holding via email that the maintainer has been doing through May 2026.*

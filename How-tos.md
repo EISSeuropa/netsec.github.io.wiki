@@ -45,18 +45,18 @@ write it up here.
 
 ## Index of how-tos written
 
-- [How to update your bio in the directory](How-to-update-your-bio)
-  — when to re-submit the form vs when to ask for a manual edit;
+- [How to update your bio in the directory](How-to-update-your-bio),
+  when to re-submit the form vs when to ask for a manual edit;
   what the sync job preserves automatically (your leadership role,
   notably); patterns for affiliation changes, headshot updates,
   bio paragraph edits, social-media links, and WG memberships.
   ~3 minutes to read.
-- [How to acknowledge NetSec funding in a publication](How-to-acknowledge-NetSec-funding-in-a-publication)
-  — the three forms of the funding statement (full, short, one-
+- [How to acknowledge NetSec funding in a publication](How-to-acknowledge-NetSec-funding-in-a-publication),
+  the three forms of the funding statement (full, short, one-
   line credit), when each applies, a worked Acknowledgements
   paragraph for an article emerging from an STSM, and how to cite
   the Action itself in a bibliography. ~3 minutes to read.
-- [How to apply for an STSM](How-to-apply-for-an-STSM) — the full
+- [How to apply for an STSM](How-to-apply-for-an-STSM), the full
   walk-through for the Action's flagship mobility instrument:
   eligibility, the e-COST application step-by-step, the host
   invitation letter (with a model paragraph), what to do after
@@ -72,4 +72,4 @@ write it up here.
 
 ---
 
-*Last reviewed: 2026-05-20 by AL*
+*Last reviewed: 2026-06-03 by AL*

@@ -1,7 +1,7 @@
 # Decisions log
 
 A lightweight running record of substantive decisions taken by the
-Action — the kind of decision that future members might re-litigate
+Action, the kind of decision that future members might re-litigate
 without this page.
 
 ## How to write a decision entry
@@ -81,23 +81,23 @@ Examples that **do not** belong here:
 
 ## 2026-05-28 · Render home-page event and news cards from JSON at runtime, keep hand-coded HTML as fail-soft fallback
 
-**Context.** The home-page event cards (and the parallel news cards) were hand-authored HTML across three locales — `index.html`, `index.fr.html`, `index.de.html`. The same events also lived structurally in `data/events.json` to power `/calendar.ics`. Two-place authorship had already produced visible drift (the home page once carried an "applications open" CTA for the Summer School after applications had actually closed; PR #248 papered it over by hand). v1.9.0 needed to close this drift class for both event and news cards.
+**Context.** The home-page event cards (and the parallel news cards) were hand-authored HTML across three locales, `index.html`, `index.fr.html`, `index.de.html`. The same events also lived structurally in `data/events.json` to power `/calendar.ics`. Two-place authorship had already produced visible drift (the home page once carried an "applications open" CTA for the Summer School after applications had actually closed; PR #248 papered it over by hand). v1.9.0 needed to close this drift class for both event and news cards.
 
 **Decision.** Both event and news cards render at runtime via inline JS that reads `data/events.json` and `data/news.json`. The hand-coded HTML in each home page stays in place as a fail-soft fallback; the renderer empties the target container and rebuilds the cards on success. JSON schema carries `{en, fr, de}` blocks for every locale-specific field.
 
-**Rationale.** Three options were live: (a) runtime render via inline JS (chosen); (b) build-time render via a Python script that writes the HTML in-place at sync time; (c) leave the cards hand-coded and add only the data layer. (b) wins on SEO and works without JS but is heavier — needs a CI hook on every `events.json` / `news.json` edit and a build artefact in the deploy pipeline. The site has no build step today by deliberate choice ([2026-05-22 entry](Decisions#2026-05-22--stay-on-plain-html-defer-eleventy-adoption) — *Stay on plain HTML; defer Eleventy adoption*); introducing one for two card lists isn't the right trigger. (a) mirrors the established pattern on `people.html` (directory), `essc-2026.html` (programme), `about.html` (founding cohort) so the codebase remains uniform. (c) was rejected: it left the data layer existing without consuming it, which is the worst of both worlds. The fail-soft fallback means a `data/events.json` parse error or fetch failure still leaves visitors with a coherent page rather than an empty section.
+**Rationale.** Three options were live: (a) runtime render via inline JS (chosen); (b) build-time render via a Python script that writes the HTML in-place at sync time; (c) leave the cards hand-coded and add only the data layer. (b) wins on SEO and works without JS but is heavier, needs a CI hook on every `events.json` / `news.json` edit and a build artefact in the deploy pipeline. The site has no build step today by deliberate choice ([2026-05-22 entry](Decisions#2026-05-22--stay-on-plain-html-defer-eleventy-adoption), *Stay on plain HTML; defer Eleventy adoption*); introducing one for two card lists isn't the right trigger. (a) mirrors the established pattern on `people.html` (directory), `essc-2026.html` (programme), `about.html` (founding cohort) so the codebase remains uniform. (c) was rejected: it left the data layer existing without consuming it, which is the worst of both worlds. The fail-soft fallback means a `data/events.json` parse error or fetch failure still leaves visitors with a coherent page rather than an empty section.
 
 **Who decided.** Maintainer (APB), v1.9.0 Phase 0 scope discussion. [#249](https://github.com/EISSeuropa/netsec.github.io/issues/249).
 
-**Revisit when.** The first time a non-JS visitor reports a missing card section. Or if we adopt a build step for unrelated reasons (Eleventy, Hugo, etc.) — at that point (b) becomes cheap.
+**Revisit when.** The first time a non-JS visitor reports a missing card section. Or if we adopt a build step for unrelated reasons (Eleventy, Hugo, etc.), at that point (b) becomes cheap.
 
 ## 2026-05-28 · Per-card *Add to calendar* dropdown reparents to `<body>` to escape `.glass` stacking context
 
-**Context.** v1.9.0 Phase 2 added an *Add to calendar* dropdown on each home-page event card (Google / Outlook / Apple webcal / direct `.ics`). First implementation absolutely-positioned the menu inside the card with `z-index: 20`. The menu rendered fine but was visually occluded by the next card down (only the first menu item — "Google Calendar" — was visible, the rest hidden).
+**Context.** v1.9.0 Phase 2 added an *Add to calendar* dropdown on each home-page event card (Google / Outlook / Apple webcal / direct `.ics`). First implementation absolutely-positioned the menu inside the card with `z-index: 20`. The menu rendered fine but was visually occluded by the next card down (only the first menu item, "Google Calendar", was visible, the rest hidden).
 
 **Decision.** On first open, the renderer reparents the menu element to `<body>` and pins it with `position: fixed` against the trigger's `getBoundingClientRect()`. Page scroll / window resize close the menu rather than tracking the trigger.
 
-**Rationale.** Root cause was a CSS stacking-context trap: `.event-card` carries `.glass` → `backdrop-filter`, which per W3C spec creates a new stacking context. A `z-index: 20` absolute child stays inside that context, and the NEXT card's own backdrop-filter context can render above it. Four fixes considered: (a) bump z-index higher (doesn't escape the parent context); (b) drop `backdrop-filter` from `.glass` (defeats the visual design); (c) native Popover API with anchor positioning (Chrome 125+ only — Firefox / Safari still partial); (d) body-portal with JS-computed coords (chosen). (d) escapes every parent stacking context cleanly, works in all browsers, and mirrors the pattern already in the codebase for the ESSC member-preview popover ([2026-05-23 entry](Decisions#2026-05-23--prefix-all-new-css-class-families-to-avoid-shadowing-existing-ones) era). The scroll-close-rather-than-track choice avoids reflow churn and matches every other popover dismissal on the site.
+**Rationale.** Root cause was a CSS stacking-context trap: `.event-card` carries `.glass` → `backdrop-filter`, which per W3C spec creates a new stacking context. A `z-index: 20` absolute child stays inside that context, and the NEXT card's own backdrop-filter context can render above it. Four fixes considered: (a) bump z-index higher (doesn't escape the parent context); (b) drop `backdrop-filter` from `.glass` (defeats the visual design); (c) native Popover API with anchor positioning (Chrome 125+ only, Firefox / Safari still partial); (d) body-portal with JS-computed coords (chosen). (d) escapes every parent stacking context cleanly, works in all browsers, and mirrors the pattern already in the codebase for the ESSC member-preview popover ([2026-05-23 entry](Decisions#2026-05-23--prefix-all-new-css-class-families-to-avoid-shadowing-existing-ones) era). The scroll-close-rather-than-track choice avoids reflow churn and matches every other popover dismissal on the site.
 
 **Who decided.** Maintainer (APB), surfaced via screenshot review of the v1.9.0 Phase 3 PR (#261); fix landed in PR #262.
 
@@ -151,7 +151,7 @@ Looking ahead to ESSC 2027, the same question came up: duplicate from ESSC 2026,
 
 **Decision.** Replace the direct push with `peter-evans/create-pull-request@v7`. The workflow opens (or updates) a PR on a stable branch `indico-sync/auto`, labels it `automated`, and enables auto-merge with squash. CodeQL still runs on the bot PR (a separate workflow that triggers on `pull_request` events), all four required checks complete, auto-merge fires, and the daily cadence stays hands-free.
 
-**Rationale.** The alternative (carve out a ruleset bypass for the workflow identity, or run the script under a personal access token with admin bypass) was rejected: the bypass would weaken the same guarantee the ruleset exists to provide. The PR-based flow puts the bot through the same gates as a human, which is the right default for a workflow that writes to a public-facing data file. Tested with a manual `workflow_dispatch` — PR opened, checks passed, auto-merged at 12:14 UTC the same day.
+**Rationale.** The alternative (carve out a ruleset bypass for the workflow identity, or run the script under a personal access token with admin bypass) was rejected: the bypass would weaken the same guarantee the ruleset exists to provide. The PR-based flow puts the bot through the same gates as a human, which is the right default for a workflow that writes to a public-facing data file. Tested with a manual `workflow_dispatch`, PR opened, checks passed, auto-merged at 12:14 UTC the same day.
 
 **Who decided.** Maintainer (Dr Arthur Laudrain), 24 May 2026, in the v1.6.1 release window.
 
@@ -175,7 +175,7 @@ Looking ahead to ESSC 2027, the same question came up: duplicate from ESSC 2026,
 
 **Decision.** Every PR that ships a user-visible change adds at least one bullet under `[Unreleased]` → `#### Added` / `#### Changed` / `#### Fixed` in the same PR. Exempt: dependabot / Renovate PRs, the automated `indico-sync/auto` data refresh, and any internal-only commit (docs refresh, CI tooling, working-tree hygiene). Captured as a sub-rule under §4 in `CLAUDE.md` so the next maintainer inherits the habit. Cutting a release reduces to: read `[Unreleased]`, decide on the title, `scripts/release.sh`.
 
-**Rationale.** The alternative is the status quo — let `[Unreleased]` accrue empty, write it at release time. The cost of in-PR maintenance is one bullet per PR (call it 30 seconds). The cost of reconstruction is on the order of half an hour per release. Over 10 releases per year, the in-PR pattern saves about 4 hours and avoids the omissions that come with cold reading.
+**Rationale.** The alternative is the status quo, let `[Unreleased]` accrue empty, write it at release time. The cost of in-PR maintenance is one bullet per PR (call it 30 seconds). The cost of reconstruction is on the order of half an hour per release. Over 10 releases per year, the in-PR pattern saves about 4 hours and avoids the omissions that come with cold reading.
 
 **Who decided.** Maintainer (Dr Arthur Laudrain), 24 May 2026.
 
@@ -189,33 +189,33 @@ A site-wide stylesheet without component-level scoping (no CSS Modules, no `<sty
 
 **Decision.** Two-part guard.
 
-1. **Naming convention.** Every new component class family in `assets/css/site.css` gets a short feature prefix that scopes it visually and lexically. The popover container is `.essc-member-card`, its children are `.essc-member-card-*`. The ESSC programme grid is `.programme-*`. The roadmap timeline is `.rm-*`. The pattern matches what's already in place for `.rm-*` and `.programme-*`; the new rule is that *any* feature that owns more than one selector follows it. One-off utility classes (`.glass`, `.eyebrow`, `.lede`) stay flat — they're cross-cutting by design.
+1. **Naming convention.** Every new component class family in `assets/css/site.css` gets a short feature prefix that scopes it visually and lexically. The popover container is `.essc-member-card`, its children are `.essc-member-card-*`. The ESSC programme grid is `.programme-*`. The roadmap timeline is `.rm-*`. The pattern matches what's already in place for `.rm-*` and `.programme-*`; the new rule is that *any* feature that owns more than one selector follows it. One-off utility classes (`.glass`, `.eyebrow`, `.lede`) stay flat, they're cross-cutting by design.
 
 2. **CI lint.** `scripts/check-css-class-collisions.py` runs on every PR that touches the stylesheet (`.github/workflows/css-class-collisions.yml`). It flags two patterns: a class declared as the sole-compound selector of two rule blocks more than 200 lines apart (heuristic for "different feature area"), and a BEM child `.foo-bar` declared >200 lines from the nearest `.foo`. The threshold catches the kind of mistake that caused the directory regression while letting legitimate theme variants (`.dark .foo` near `.foo`, `@media print` overrides, multi-class focus-visible groups) through. A `/* css-collision-allow: .my-class */` inline marker handles known-safe cross-cutting cases.
 
-**Rationale.** The naming convention is the lightweight half — costs nothing per PR, eliminates the class of bug by construction. The lint is the safety net for when the convention is forgotten. Together they replace the manual "did I check for collisions?" step with a mechanical one.
+**Rationale.** The naming convention is the lightweight half, costs nothing per PR, eliminates the class of bug by construction. The lint is the safety net for when the convention is forgotten. Together they replace the manual "did I check for collisions?" step with a mechanical one.
 
 The alternative (introduce a templating layer that supports scoped styles, e.g. Eleventy + PostCSS) was considered against the 22 May *Stay on plain HTML* decision and rejected for the same reasons listed there. A linter is cheaper than a build-stack migration.
 
 **Who decided.** Maintainer (Dr Arthur Laudrain), 23 May 2026, on the back of the v1.6.0 release.
 
-**Revisit when.** The lint produces a false-positive rate that exceeds maintainer patience (currently zero on `main`; two known-safe entries flagged and suppressed via inline marker). Or when the stylesheet grows past ~4000 lines and the 200-line threshold becomes noisy — at which point either the threshold gets re-tuned or the CSS gets split into per-feature files.
+**Revisit when.** The lint produces a false-positive rate that exceeds maintainer patience (currently zero on `main`; two known-safe entries flagged and suppressed via inline marker). Or when the stylesheet grows past ~4000 lines and the 200-line threshold becomes noisy, at which point either the threshold gets re-tuned or the CSS gets split into per-feature files.
 
 ## 2026-05-22 · Stay on plain HTML; defer Eleventy adoption
 
 **Context.** The Indico-sync question (a programme grid on the ESSC 26 page, sourced from `indico.eiss-europa.com`) raised a structural fork: keep NetSec on plain HTML + Python generators, or adopt Eleventy/Nunjucks to mirror EISS more directly? The EISS design doc at [`EISSeuropa/EISSeuropa.github.io/docs/indico-programme-integration.md`](https://github.com/EISSeuropa/EISSeuropa.github.io/blob/master/docs/indico-programme-integration.md) is written to be transferable to NetSec, but the cleanest transfer assumes an Eleventy-shaped target.
 
-We compared the two stacks honestly. Plain HTML scales linearly per chrome change (e.g. PR #111 touched 35 files to correct the FR/DE beta-ribbon copy); Eleventy collapses those edits to a single include. Against that, Eleventy adds a Node toolchain, a build step before preview, a templating learning curve, and a layer between source and what's served. The drift checker (`scripts/check-i18n-drift.py`) has been carrying NetSec just fine — the cost of duplication is real but manageable, and the visual quality of the current site (gradient hero, glass UI, expand-in-place directory, search overlay) was built *on top of* the plain-HTML stack, not constrained by it. Output quality is a function of CSS + interaction design, not the templating engine.
+We compared the two stacks honestly. Plain HTML scales linearly per chrome change (e.g. PR #111 touched 35 files to correct the FR/DE beta-ribbon copy); Eleventy collapses those edits to a single include. Against that, Eleventy adds a Node toolchain, a build step before preview, a templating learning curve, and a layer between source and what's served. The drift checker (`scripts/check-i18n-drift.py`) has been carrying NetSec just fine, the cost of duplication is real but manageable, and the visual quality of the current site (gradient hero, glass UI, expand-in-place directory, search overlay) was built *on top of* the plain-HTML stack, not constrained by it. Output quality is a function of CSS + interaction design, not the templating engine.
 
-**Decision.** Stay on plain HTML + Python build-time generators (`scripts/inject-seo.py`, `scripts/build-search.sh`, `scripts/build-bio-search-stubs.py`) for now. The Indico-sync work proceeds without an Eleventy refactor — same shape as the existing generators: a Python script writes `data/indico.json`; rendering happens build-time via a separate generator or, for prototyping, at runtime via inline JS (the pattern already used for `data/bios.json`).
+**Decision.** Stay on plain HTML + Python build-time generators (`scripts/inject-seo.py`, `scripts/build-search.sh`, `scripts/build-bio-search-stubs.py`) for now. The Indico-sync work proceeds without an Eleventy refactor, same shape as the existing generators: a Python script writes `data/indico.json`; rendering happens build-time via a separate generator or, for prototyping, at runtime via inline JS (the pattern already used for `data/bios.json`).
 
-**Rationale.** A switch to Eleventy is a large refactor (45 HTML files reshaped + a new Node dependency) for a single feature. Output quality wouldn't improve. The drift problem is real but tractable today. Three or four templating-heavy features in flight at once would shift the calculus — one Indico-sync doesn't.
+**Rationale.** A switch to Eleventy is a large refactor (45 HTML files reshaped + a new Node dependency) for a single feature. Output quality wouldn't improve. The drift problem is real but tractable today. Three or four templating-heavy features in flight at once would shift the calculus, one Indico-sync doesn't.
 
 **Who decided.** Maintainer (Dr Arthur Laudrain), 22 May 2026.
 
 **Revisit when.** Any of:
 - Three or more templating-heavy features queued at once (e.g. publications listing + news feed + MC-plenary archive + programme grid).
-- Chrome-edit cadence exceeds one large multi-file PR per month for two consecutive months — the per-PR file-touch overhead becomes meaningful.
+- Chrome-edit cadence exceeds one large multi-file PR per month for two consecutive months, the per-PR file-touch overhead becomes meaningful.
 - We're about to add a new locale (would be 60 files instead of 45).
 - The drift checker starts surfacing recurring misses that the team finds hard to keep up with.
 
@@ -224,7 +224,7 @@ Until any of those trigger, the Eleventy question stays off the table. The EISS 
 ## 2026-05-21 · Migrate FAQ and Glossary to the public site
 
 **Context.** The FAQ and Glossary were the two Wiki pages most
-likely to be wanted by people who never come to GitHub —
+likely to be wanted by people who never come to GitHub:
 prospective members, journalists asking what NetSec *is*, and
 academics encountering COST jargon for the first time. The Wiki is
 a fine working surface for members but a poor discoverability
@@ -243,18 +243,18 @@ We considered four options:
    Wiki.
 4. **Full migration.** Bring the entire Wiki onto the public site.
 
-**Decision.** Option 3 — selective migration. Ship FAQ at
+**Decision.** Option 3, selective migration. Ship FAQ at
 `/faq.html` and Glossary at `/glossary.html` (EN / FR-beta /
 DE-beta). Wiki `FAQ.md` and `Glossary.md` become stubs pointing at
 the public URLs. Everything else stays on the Wiki.
 
 **Rationale.** Option 1 fails the discoverability criterion the
 maintainer raised explicitly. Option 2 multiplies the build
-surface — Markdown-to-HTML rendering with our existing
+surface, Markdown-to-HTML rendering with our existing
 glassmorphic design system means either ugly auto-output or a
 custom template; either way, debugging diverging surfaces would
 eat days. Option 4 conflates a *working space* with a *public
-brochure* — meeting notes, lessons learned, and the decisions log
+brochure*: meeting notes, lessons learned, and the decisions log
 benefit from the Wiki's no-PR, edit-in-the-browser model, and they
 do not need to be SEO-indexed for the wider world. Option 3 picks
 the two pages where the audience tilts public, while keeping the
@@ -267,7 +267,7 @@ gains:
 - a four-card *Find out more* grid at the end of the About section
   (FAQ, Glossary, Press kit, members' Wiki);
 - a tinted *For NetSec members* strip between Outputs and Contact,
-  with two CTAs (*Open the Wiki* / *e-COST portal*) — MC reps and
+  with two CTAs (*Open the Wiki* / *e-COST portal*), MC reps and
   WG participants do not drift to GitHub on their own and need
   signposting;
 - footer links to FAQ and Glossary on every page, slotted between
@@ -302,16 +302,16 @@ view (denser grid, no bio, no contact icons). Compact cards
 visually invite a click but were doing nothing on click. We had
 six options for the affordance:
 
-1. Expand in place — clicked card grows to detailed form, siblings stay compact.
-2. Modal / sheet overlay — full card in a centred dialog.
+1. Expand in place, clicked card grows to detailed form, siblings stay compact.
+2. Modal / sheet overlay, full card in a centred dialog.
 3. Sticky side panel (desktop) / bottom sheet (mobile).
 4. Deep-link to detailed mode for the whole grid.
 5. Hover preview on desktop, tap-action on mobile.
-6. Do nothing — compact is scanning-only.
+6. Do nothing, compact is scanning-only.
 
 **Decision.** Ship **Option 1** now, **Option 3** later. The
 expand-in-place approach is the lowest-friction interaction we can
-ship today — no modal layer, no focus trap, no scroll lock — and
+ship today, no modal layer, no focus trap, no scroll lock, and
 covers the immediate need at a fraction of the engineering of a
 sticky panel.
 
@@ -338,7 +338,7 @@ layout-disruption complaints, free week).
   shareable; deep-links to a member's slug auto-expand on load.
 - A new `+` button in the directory toolbar (next to the `?`
   tour-trigger) smooth-scrolls to the join card and focuses the
-  CTA — the quickest path to "add my bio".
+  CTA, the quickest path to "add my bio".
 
 **Revisit when.** Any one of the triggers in Issue #72 fires.
 
@@ -347,8 +347,8 @@ layout-disruption complaints, free week).
 ## 2026-05-20 · Branch & tag protection via GitHub rulesets
 
 **Context.** The repo had grown to the point where a single
-catastrophic operation — force-pushing `main`, deleting `main`,
-re-pointing a published release tag — could quietly undo Deliverable
+catastrophic operation, force-pushing `main`, deleting `main`,
+re-pointing a published release tag, could quietly undo Deliverable
 D1 with no audit trail to recover from. Standard branch protection
 on `main` was overdue.
 
@@ -367,7 +367,7 @@ on `main` was overdue.
   published; to correct a mis-tagged release the ruleset must be
   temporarily disabled from the UI.
 
-**Rationale.** Routine flow is unaffected — PR, CodeQL, squash-merge
+**Rationale.** Routine flow is unaffected, PR, CodeQL, squash-merge
 exactly as before. The only "new" friction lands on the catastrophic
 side: force-push and tag-rewrite are not possible by accident, not
 even for admins on `protect-release-tags`. The bypass on
@@ -408,12 +408,12 @@ and the per-release notes in
 For a deliverable that is a website + directory + documentation
 pack rather than a software library:
 
-- **MAJOR** (`x.0.0`) — foundational reset of scope, identity, or
+- **MAJOR** (`x.0.0`), foundational reset of scope, identity, or
   platform. Rare.
-- **MINOR** (`1.x.0`) — a big new project: a new top-level page,
+- **MINOR** (`1.x.0`), a big new project: a new top-level page,
   a new pipeline, a new locale, a new top-level feature. Default
   for substantive work.
-- **PATCH** (`1.0.x`) — bug fixes, copy edits, content refreshes,
+- **PATCH** (`1.0.x`), bug fixes, copy edits, content refreshes,
   small UX tweaks.
 
 **Rationale.** Three pulls in this direction: (1) clarifying for
@@ -439,9 +439,9 @@ guidance, content drifts and duplicates.
 
 **Decision.** Three distinct surfaces, three distinct audiences:
 
-- `netsec-cost.eu` — the world, polished and multilingual.
-- `docs/` — site maintainers and admins, technical reference.
-- This Wiki — NetSec members and MC reps, working knowledge.
+- `netsec-cost.eu`, the world, polished and multilingual.
+- `docs/`, site maintainers and admins, technical reference.
+- This Wiki, NetSec members and MC reps, working knowledge.
 
 **Rationale.** Each surface has a different edit gate, audience,
 and tone. Forcing everything through the same channel slows the
@@ -458,4 +458,4 @@ content on each surface to evaluate the split empirically.
 
 ---
 
-*Last reviewed: 2026-05-20 by AL*
+*Last reviewed: 2026-06-03 by AL*

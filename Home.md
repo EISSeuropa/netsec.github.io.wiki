@@ -2,11 +2,11 @@
 
 <p align="center">
   <a href="https://netsec-cost.eu/press-kit.html">
-    <img src="https://raw.githubusercontent.com/EISSeuropa/netsec.github.io/main/docs/promo/poster-promo-card.png" alt="NetSec promotional poster — Networking European security knowledge. Click for the full press kit." width="320">
+    <img src="https://raw.githubusercontent.com/EISSeuropa/netsec.github.io/main/docs/promo/poster-promo-card.png" alt="NetSec promotional poster, Networking European security knowledge. Click for the full press kit." width="320">
   </a>
 </p>
 
-This is the working space for **COST Action CA24154 — Networking
+This is the working space for **COST Action CA24154, Networking
 European Security Knowledge (NetSec)**. It sits alongside two other
 documentation surfaces, each with a different job:
 
@@ -35,34 +35,34 @@ output.
 
 ## Start here
 
-- 📖 **[Glossary](Glossary)** — every NetSec and COST acronym,
+- 📖 **[Glossary](Glossary)**: every NetSec and COST acronym,
   decoded. Read this first if you have just joined.
-- ❓ **[FAQ for new members](FAQ)** — the questions everyone asks in
+- ❓ **[FAQ for new members](FAQ)**: the questions everyone asks in
   their first month.
-- 🎒 **[Onboarding for new MC reps](Onboarding)** — the one page to
+- 🎒 **[Onboarding for new MC reps](Onboarding)**: the one page to
   send to a new representative.
-- 🛠️ **[How-tos](How-tos)** — recipes for the things members do
+- 🛠️ **[How-tos](How-tos)**: recipes for the things members do
   regularly. Start with [How to apply for an STSM](How-to-apply-for-an-STSM).
-- 🧭 **[Decisions log](Decisions)** — substantive choices the
+- 🧭 **[Decisions log](Decisions)**: substantive choices the
   Action has taken, with the reasoning.
-- 📅 **[Meeting notes & agendas](Meetings)** — the running record
+- 📅 **[Meeting notes & agendas](Meetings)**: the running record
   of MC and WG meetings.
 
 ## Working groups
 
 The four scientific Working Groups, each with its own working space:
 
-- **[WG1 · Management & Coordination](WG1)** — Lead: Dr Moritz Weiss · Co-lead: Prof Filip Ejdus
-- **[WG2 · Framework Development](WG2)** — Lead: Dr John Helferich · Co-lead: Ms Alisa Kerschbaum
-- **[WG3 · Tools & Training](WG3)** — Lead: Dr Chiara Ruffa · Co-lead: Dr Silvia D'Amato
-- **[WG4 · Inclusion & Dissemination](WG4)** — Lead: Dr Revecca Pedi · Co-lead: Dr Šárka Kolmašová
+- **[WG1 · Management & Coordination](WG1)**, Lead: Dr Moritz Weiss · Co-lead: Prof Filip Ejdus
+- **[WG2 · Framework Development](WG2)**, Lead: Dr John Helferich · Co-lead: Ms Alisa Kerschbaum
+- **[WG3 · Tools & Training](WG3)**, Lead: Dr Chiara Ruffa · Co-lead: Dr Silvia D'Amato
+- **[WG4 · Inclusion & Dissemination](WG4)**, Lead: Dr Revecca Pedi · Co-lead: Dr Šárka Kolmašová
 
 ## Resources
 
-- 📰 **[Templates & press kit](Templates)** — funding-statement
+- 📰 **[Templates & press kit](Templates)**: funding-statement
   boilerplate, attribution wording, brand colours, the
   promotional poster.
-- 🔗 **[External resources](External-resources)** — curated list of
+- 🔗 **[External resources](External-resources)**: curated list of
   adjacent COST Actions, funding lines, journals, conferences,
   datasets, and tools.
 
@@ -106,4 +106,4 @@ Please follow the light conventions below:
 
 ---
 
-_Last reviewed: 2026-05-26 by AL_
+_Last reviewed: 2026-06-03 by AL_

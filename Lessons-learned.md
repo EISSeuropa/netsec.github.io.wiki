@@ -33,7 +33,7 @@ the most recent is first:
 
 **What we did.** One sentence.
 
-**What surprised us.** Two or three sentences — the heart of the
+**What surprised us.** Two or three sentences, the heart of the
 entry. What didn't match the expectation we walked in with?
 
 **What we changed afterwards.** What we now do differently. If
@@ -50,10 +50,10 @@ worth ten times a polished one written six months later.
 
 A lesson often triggers either:
 
-- **A decision** — captured in the [Decisions log](Decisions).
-- **A how-to** — added to the [How-tos](How-tos) section so future
+- **A decision**: captured in the [Decisions log](Decisions).
+- **A how-to**: added to the [How-tos](How-tos) section so future
   members benefit from what we learned the hard way.
-- **A documentation update** — to `docs/admin-guide.md` or the
+- **A documentation update**: to `docs/admin-guide.md` or the
   documentation PDF.
 
 Where applicable, link from the lesson to those downstream artefacts.
@@ -75,4 +75,4 @@ first plenary, training school, or grant call concludes.*
 
 ---
 
-*Last reviewed: 2026-05-21 by AL*
+*Last reviewed: 2026-06-03 by AL*

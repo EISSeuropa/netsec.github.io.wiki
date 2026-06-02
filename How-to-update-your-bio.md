@@ -10,7 +10,7 @@ merges your new submission into your existing entry rather than
 creating a duplicate.
 
 > *This works for affiliation, position, bio text, keywords, social
-> links, headshot — anything you supplied on the original form. It
+> links, headshot, anything you supplied on the original form. It
 > does **not** touch your formal leadership role (Action Chair, WG
 > Leader, etc.), which is recorded separately and survives any
 > re-submission.*
@@ -21,7 +21,7 @@ creating a duplicate.
    in the directory toolbar at the top of the page is a quick
    jump to the form.
 2. Use the **same email address** you used the first time.
-3. Fill in **every field again** — including the ones you don't
+3. Fill in **every field again**: including the ones you don't
    want to change. The form has no "leave unchanged" affordance;
    blank fields are treated as deliberate deletions. The unchanged
    data has to be re-typed.
@@ -54,13 +54,13 @@ will:
 - Replace the previous file in the same commit.
 
 If you want to **remove** your photo entirely without replacing it,
-that's harder than the form alone can do — see *Manual edits* below.
+that's harder than the form alone can do, see *Manual edits* below.
 
 ### Updating your bio paragraph
 
 The *About yourself* field on the form maps to your card's bio
 paragraph. Keep it to 100–150 words; longer texts get truncated in
-some directory views. Markdown is **not** rendered — plain prose
+some directory views. Markdown is **not** rendered, plain prose
 only.
 
 ### Adding social-media links
@@ -72,7 +72,7 @@ renders these as small brand-coloured icons, in the order listed.
 ### Changing your Working Group(s)
 
 You can add WGs by ticking new boxes on the form. You **cannot**
-remove a WG via the form — WG memberships are union-merged, never
+remove a WG via the form, WG memberships are union-merged, never
 subtracted, to prevent accidental clearing. To leave a WG, see
 *Manual edits* below.
 
@@ -82,14 +82,14 @@ Two situations call for a manual repo edit instead of a form re-
 submission, both rare:
 
 - **You want your entry deleted entirely.** A form re-submission
-  cannot delete. See the [admin guide on directory removal](https://github.com/EISSeuropa/netsec.github.io/blob/main/docs/admin-guide.md#removing-a-member-at-their-request) — email the
+  cannot delete. See the [admin guide on directory removal](https://github.com/EISSeuropa/netsec.github.io/blob/main/docs/admin-guide.md#removing-a-member-at-their-request), email the
   Action Chair or the site maintainer with the request.
 - **You want to remove a WG, a social link, or a photo.** The form
   cannot blank a previously-set value. Either email the maintainer
   to do a manual edit, or open a pull request against `data/bios.json`
   yourself if you're comfortable with git.
 
-In both cases the change is in your hands — *manual* doesn't mean
+In both cases the change is in your hands, *manual* doesn't mean
 *difficult*, just *not through the form*.
 
 ## A footnote on leadership roles
@@ -99,7 +99,7 @@ Co-Leader, Grant Awarding Coordinator, Science Communication
 Coordinator), that role is **preserved across form re-submissions**.
 It comes from the seed data in the repository, not from anything
 you supplied on the form, and the merge logic specifically protects
-it. So you can update your bio, photo, or affiliation freely — your
+it. So you can update your bio, photo, or affiliation freely, your
 leadership card on the home page will keep displaying the right
 role.
 
@@ -107,4 +107,4 @@ role.
 
 ---
 
-*Last reviewed: 2026-05-21 by AL*
+*Last reviewed: 2026-06-03 by AL*

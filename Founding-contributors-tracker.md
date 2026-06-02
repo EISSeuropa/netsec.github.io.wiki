@@ -8,12 +8,12 @@ The maintainer (Dr Arthur Laudrain) personally invites each founding contributor
 
 ## Status legend
 
-- ⬜ **Not yet contacted** — on the maintainer's list, invitation pending.
-- 📧 **Contacted** — invitation email sent on the date shown; awaiting response.
-- 🔁 **Reminded** — second invitation sent on the date shown.
-- ✅ **Submitted** — bio appears on `/people.html`.
-- 🚫 **Declined** — politely declined to be in the bio directory. (Still appears on `/about.html#founding` unless they also requested removal there.)
-- ❌ **Removed from `/about.html` too** — contributor exercised the contact-form opt-out documented in `/privacy.html`.
+- ⬜ **Not yet contacted**: on the maintainer's list, invitation pending.
+- 📧 **Contacted**: invitation email sent on the date shown; awaiting response.
+- 🔁 **Reminded**: second invitation sent on the date shown.
+- ✅ **Submitted**: bio appears on `/people.html`.
+- 🚫 **Declined**: politely declined to be in the bio directory. (Still appears on `/about.html#founding` unless they also requested removal there.)
+- ❌ **Removed from `/about.html` too**: contributor exercised the contact-form opt-out documented in `/privacy.html`.
 
 ## Tracker
 
@@ -96,7 +96,7 @@ feeds the weekly bios-sync workflow, which opens a pull
 request to the website with the diff for review.
 
 If you'd rather not appear in the directory, no further action
-needed — the founding-contributors acknowledgement on
+needed, the founding-contributors acknowledgement on
 /about.html#founding stays regardless. If you'd like to be
 removed from that listing too, please use the contact form on
 the home page and the maintainer will action it within
@@ -122,4 +122,4 @@ NetSec maintainer (MC member, CH; ETH Zurich)
 
 ---
 
-*Last reviewed: 2026-05-27 by AL · Members-only; the public side is at <https://netsec-cost.eu/about.html#founding>.*
+*Last reviewed: 2026-06-03 by AL · Members-only; the public side is at <https://netsec-cost.eu/about.html#founding>.*

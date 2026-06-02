@@ -19,18 +19,18 @@ of European security scholars.
 
 WG3 produces the Action's practical outputs:
 
-- **Training schools** — annual, multi-day, open to ECIs from all
+- **Training schools**: annual, multi-day, open to ECIs from all
   participating countries. Topics rotate through the WG2-developed
   framework areas.
-- **Methodological tools** — shared scripts, datasets, software, and
+- **Methodological tools**: shared scripts, datasets, software, and
   workflows for the security-studies community. Open-source where
   possible.
-- **Curricula** — modular teaching material that members can adapt
+- **Curricula**: modular teaching material that members can adapt
   for their home institutions.
-- **Methods workshops** — shorter, focused events on specific
+- **Methods workshops**: shorter, focused events on specific
   research methodologies (qualitative interviewing, document
   analysis, computational text analysis, expert-elicitation, etc.).
-- **Mentorship infrastructure** — pairing ECIs with senior scholars
+- **Mentorship infrastructure**: pairing ECIs with senior scholars
   within the network.
 
 ## How to engage
@@ -51,21 +51,21 @@ WG3 produces the Action's practical outputs:
 
 *Add new entries at the top once schools begin.*
 
-- *(none yet — the first training school is expected in the Action's second year.)*
+- *(none yet, the first training school is expected in the Action's second year.)*
 
 ## Current activities
 
 *Add new items at the top as work begins.*
 
-- *(none yet — the Action is in its first months.)*
+- *(none yet, the Action is in its first months.)*
 
 ## Useful links
 
-- [MoU 063/25](https://www.cost.eu/uploads/2025/04/MoU-063-25.pdf) — see §2 (Objectives) and §3 (Working Groups) for the formal WG3 mandate
+- [MoU 063/25](https://www.cost.eu/uploads/2025/04/MoU-063-25.pdf), see §2 (Objectives) and §3 (Working Groups) for the formal WG3 mandate
 - [Grants & Calls page on the public site](https://netsec-cost.eu/grants.html)
-- [How-tos](How-tos) — for STSM applications, reimbursements, hosting events
+- [How-tos](How-tos), for STSM applications, reimbursements, hosting events
 - [Decisions log](Decisions)
 
 ---
 
-*Last reviewed: 2026-05-21 by AL*
+*Last reviewed: 2026-06-03 by AL*

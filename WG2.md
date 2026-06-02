@@ -2,7 +2,7 @@
 
 The conceptual core of the Action. WG2 develops the analytical
 frameworks, methodologies, and shared vocabulary that the rest of
-NetSec uses — the foundations on which training schools, datasets,
+NetSec uses, the foundations on which training schools, datasets,
 and dissemination outputs eventually rest.
 
 > *This page is the working space for WG2. Edit freely; sign your
@@ -33,7 +33,7 @@ Action commits to in its MoU:
 
 ## How to engage
 
-- **Comment on a draft framework** — drafts appear as
+- **Comment on a draft framework**: drafts appear as
   GitHub Discussions or as attachments to a meeting note. Member
   feedback is actively welcomed before any framework is publicly
   released.
@@ -50,28 +50,28 @@ Action commits to in its MoU:
 
 WG2 will likely converge on three to five sub-strands once members
 have had a chance to declare their interests. Suggested initial
-themes — to be confirmed and refined at the first WG meeting:
+themes, to be confirmed and refined at the first WG meeting:
 
-- *The conceptual stock-take* — what European security-studies
+- *The conceptual stock-take*: what European security-studies
   vocabulary is actually used across the field, and where does it
   diverge?
-- *Strategic autonomy in practice* — operationalising a contested
+- *Strategic autonomy in practice*: operationalising a contested
   concept.
-- *Bridging frameworks* — methodological inheritance between
+- *Bridging frameworks*: methodological inheritance between
   academic IR, policy analysis, and practitioner-driven research.
 
 ## Current activities
 
 *Add new items at the top as work begins.*
 
-- *(none yet — the Action is in its first months.)*
+- *(none yet, the Action is in its first months.)*
 
 ## Useful links
 
-- [MoU 063/25](https://www.cost.eu/uploads/2025/04/MoU-063-25.pdf) — see §2 (Objectives) and §3 (Working Groups) for the formal WG2 mandate
-- [Decisions log](Decisions) — for substantive WG2 decisions
+- [MoU 063/25](https://www.cost.eu/uploads/2025/04/MoU-063-25.pdf), see §2 (Objectives) and §3 (Working Groups) for the formal WG2 mandate
+- [Decisions log](Decisions), for substantive WG2 decisions
 - [Meeting notes & agendas](Meetings)
 
 ---
 
-*Last reviewed: 2026-05-21 by AL*
+*Last reviewed: 2026-06-03 by AL*

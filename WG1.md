@@ -1,7 +1,7 @@
 # WG1 · Management & Coordination
 
 The administrative spine of the Action. WG1 holds the moving parts
-of governance together — the Management Committee plenaries, the
+of governance together, the Management Committee plenaries, the
 Core Group rhythm, grant administration, deliverable tracking, the
 website and directory, and the communication infrastructure that
 the other three Working Groups rely on.
@@ -24,7 +24,7 @@ WG1 covers the work that keeps NetSec running as an institution
 rather than a collection of activities:
 
 - Management Committee plenaries, agenda-setting and minutes.
-- Core Group rhythm — the smaller steering body that meets between
+- Core Group rhythm, the smaller steering body that meets between
   plenaries.
 - Coordination with the Grant Holder (Universiteit Leiden) on
   budget allocation across Grant Periods.
@@ -45,7 +45,7 @@ is to make sure WG2 / WG3 / WG4 can produce theirs.
   the schedule.
 - **Raise a coordination question** by emailing Dr Weiss or
   bringing it to the next Core Group meeting.
-- **Volunteer for a deliverable working sub-group** — the MoU lists
+- **Volunteer for a deliverable working sub-group**: the MoU lists
   specific deliverables; each finds a small drafting team in turn.
 - **Propose a new sub-deliverable** through the Decisions log if
   it falls outside the current MoU.
@@ -54,16 +54,16 @@ is to make sure WG2 / WG3 / WG4 can produce theirs.
 
 *Add new items at the top as work begins.*
 
-- *(none yet — the Action is in its first months. Watch this space.)*
+- *(none yet, the Action is in its first months. Watch this space.)*
 
 ## Useful links
 
 - [Action page on cost.eu](https://www.cost.eu/actions/CA24154/)
 - [MoU 063/25](https://www.cost.eu/uploads/2025/04/MoU-063-25.pdf)
 - [Public Management Committee section](https://netsec-cost.eu/#committee)
-- [Decisions log](Decisions) — for substantive WG1 decisions
+- [Decisions log](Decisions), for substantive WG1 decisions
 - [Meeting notes & agendas](Meetings)
 
 ---
 
-*Last reviewed: 2026-05-21 by AL*
+*Last reviewed: 2026-06-03 by AL*
