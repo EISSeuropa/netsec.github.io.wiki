@@ -25,8 +25,8 @@ what NetSec is.
 
 | Asset | Use | Size |
 | --- | --- | --- |
-| [Print PNG](https://raw.githubusercontent.com/EISSeuropa/netsec.github.io/main/docs/pdf/poster-promo.png) | A3 print, ~192 dpi | 2480 × 3508 px · 1.8 MB |
-| [Card PNG](https://raw.githubusercontent.com/EISSeuropa/netsec.github.io/main/docs/promo/poster-promo-card.png) | Inline / email / Slack | 800 × 1131 px · 544 KB |
+| [Print PNG](https://raw.githubusercontent.com/EISSeuropa/netsec.github.io/main/docs/pdf/poster-promo.png) | A3 print, ~192 dpi | 2480 × 3508 px · 1.9 MB |
+| [Card PNG](https://raw.githubusercontent.com/EISSeuropa/netsec.github.io/main/docs/promo/poster-promo-card.png) | Inline / email / Slack | 800 × 1131 px · 522 KB |
 | [Source HTML](https://github.com/EISSeuropa/netsec.github.io/blob/main/docs/promo/poster-promo.html) | Editing & re-rendering | n/a |
 
 The poster is licensed under **CC BY 4.0**, with one constraint: do
