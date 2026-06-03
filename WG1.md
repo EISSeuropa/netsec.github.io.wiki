@@ -1,13 +1,8 @@
 # WG1 · Building the Network
 
-The administrative spine of the Action. WG1 holds the moving parts
-of governance together, the Management Committee plenaries, the
-Core Group rhythm, grant administration, deliverable tracking, the
-website and directory, and the communication infrastructure that
-the other three Working Groups rely on.
+WG1 works to reduce fragmentation in European security studies by connecting scholars, institutions, and policymakers into one collaborative community. It maps who is working on what across the field, turns that map into an open directory, opens shared routes to collaboration and funding, and runs the webinars and Short-Term Scientific Missions that bring people together.
 
-> *This page is the working space for WG1. Edit freely; sign your
-> changes at the bottom.*
+> *This page is the working space for WG1. Edit freely, and sign your changes at the bottom.*
 
 ## Leadership
 
@@ -18,37 +13,30 @@ the other three Working Groups rely on.
 
 Dr Weiss is also the **Action Chair**.
 
-## Scope
+## Focus areas
 
-WG1 covers the work that keeps NetSec running as an institution
-rather than a collection of activities:
+- **Mapping and directory.** Build and maintain the open NetSec directory of members and their interests.
+- **Collaboration and funding.** Open routes for members to find collaborators and funding across the network.
+- **Webinars and STSMs.** Run the events and Short-Term Scientific Missions that connect people in practice.
 
-- Management Committee plenaries, agenda-setting and minutes.
-- Core Group rhythm, the smaller steering body that meets between
-  plenaries.
-- Coordination with the Grant Holder (Universiteit Leiden) on
-  budget allocation across Grant Periods.
-- Liaison with the COST Science Officer and Administrative Officer.
-- Deliverable tracking against the MoU's published list.
-- Oversight of the website, directory, and documentation pack
-  ([Deliverable D1](https://netsec-cost.eu)).
-- Cross-cutting communication between the four Working Groups so
-  nobody is reinventing what another WG already started.
+## Deliverables this group leads
 
-WG1 does **not** produce scientific outputs in its own name. Its job
-is to make sure WG2 / WG3 / WG4 can produce theirs.
+| ID | Deliverable | Due |
+| --- | --- | --- |
+| D9 | Working-structure strategy | M6 |
+| D1 | First NetSec directory | M12 |
+| D2 | Manifesto, first draft | M15 |
+| D4 | Manifesto, final version | M36 |
+| D3 | Directory-usage evaluation | M45 |
+
+See the [public Working Groups page](https://netsec-cost.eu/working-groups.html#wg1) for the live version of this remit.
 
 ## How to engage
 
-- **Attend the next plenary.** All MC representatives are members
-  of WG1 by default. See [Meeting notes & agendas](Meetings) for
-  the schedule.
-- **Raise a coordination question** by emailing Dr Weiss or
-  bringing it to the next Core Group meeting.
-- **Volunteer for a deliverable working sub-group**: the MoU lists
-  specific deliverables; each finds a small drafting team in turn.
-- **Propose a new sub-deliverable** through the Decisions log if
-  it falls outside the current MoU.
+- **Add your bio to the directory** at [netsec-cost.eu/people.html](https://netsec-cost.eu/people.html#join), so the map of the network stays current.
+- **Propose a webinar or a collaboration** by emailing Dr Weiss or raising it at the next meeting.
+- **Apply for a Short-Term Scientific Mission** through the [Grants page](https://netsec-cost.eu/grants.html).
+- **Volunteer for a deliverable drafting team** as the directory and manifesto milestones come due.
 
 ## Current activities
 
@@ -60,7 +48,7 @@ is to make sure WG2 / WG3 / WG4 can produce theirs.
 
 - [Action page on cost.eu](https://www.cost.eu/actions/CA24154/)
 - [MoU 063/25](https://www.cost.eu/uploads/2025/04/MoU-063-25.pdf)
-- [Public Management Committee section](https://netsec-cost.eu/#committee)
+- [Working Groups page (public)](https://netsec-cost.eu/working-groups.html#wg1)
 - [Decisions log](Decisions), for substantive WG1 decisions
 - [Meeting notes & agendas](Meetings)
 
