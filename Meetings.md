@@ -12,7 +12,7 @@ following structure:
 ```markdown
 # WG2 kick-off · 14 September 2026
 
-**Type:** Working Group meeting (WG2 · Framework Development)
+**Type:** Working Group meeting (WG2 · Transfer of Knowledge)
 **Format:** Online (Zoom link in the calendar invitation)
 **Chair:** Dr John Helferich
 **Note-taker:** [name]

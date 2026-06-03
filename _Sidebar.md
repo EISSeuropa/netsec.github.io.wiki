@@ -19,10 +19,10 @@
 - 📋 [Indico event](https://indico.eiss-europa.com/event/22/)
 
 **Working groups**
-- [WG1 · Management & Coordination](WG1)
-- [WG2 · Framework Development](WG2)
-- [WG3 · Tools & Training](WG3)
-- [WG4 · Inclusion & Dissemination](WG4)
+- [WG1 · Building the Network](WG1)
+- [WG2 · Transfer of Knowledge](WG2)
+- [WG3 · Fostering the Next Generation of Scholars](WG3)
+- [WG4 · Inclusion, Representativeness & Ethics](WG4)
 
 **Resources**
 - [Templates & press kit](Templates)

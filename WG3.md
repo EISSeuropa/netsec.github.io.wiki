@@ -1,4 +1,4 @@
-# WG3 · Tools & Training
+# WG3 · Fostering the Next Generation of Scholars
 
 The practical end of NetSec. WG3 turns the conceptual work of WG2
 into things people can use: training schools, methodological tools,

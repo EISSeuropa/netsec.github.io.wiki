@@ -1,4 +1,4 @@
-# WG2 · Framework Development
+# WG2 · Transfer of Knowledge
 
 The conceptual core of the Action. WG2 develops the analytical
 frameworks, methodologies, and shared vocabulary that the rest of

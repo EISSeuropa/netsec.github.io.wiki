@@ -1,4 +1,4 @@
-# WG4 · Inclusion & Dissemination
+# WG4 · Inclusion, Representativeness & Ethics
 
 The outward-facing arm of the Action. WG4 ensures NetSec actually
 reaches the audiences it claims to serve, that early-career scholars

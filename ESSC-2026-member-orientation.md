@@ -34,10 +34,10 @@ You're still encouraged to engage in the WG-aligned roundtables on day 2. The ro
 
 WG1 through WG4 are expected to hold short in-person meetings during the conference. The default slot is the long break on day 2 (Friday 12 June, around lunch); each WG leader picks a specific room and posts it on their Wiki page. Agenda items are typically: confirming the year-1 deliverable owners, surfacing any blockers from the first cycle, and scheduling the next online meeting.
 
-- [WG1 · Management & Coordination](WG1)
-- [WG2 · Framework Development](WG2)
-- [WG3 · Tools & Training](WG3)
-- [WG4 · Inclusion & Dissemination](WG4)
+- [WG1 · Building the Network](WG1)
+- [WG2 · Transfer of Knowledge](WG2)
+- [WG3 · Fostering the Next Generation of Scholars](WG3)
+- [WG4 · Inclusion, Representativeness & Ethics](WG4)
 
 ## Travel reimbursement via e-COST
 

@@ -52,10 +52,10 @@ output.
 
 The four scientific Working Groups, each with its own working space:
 
-- **[WG1 · Management & Coordination](WG1)**, Lead: Dr Moritz Weiss · Co-lead: Prof Filip Ejdus
-- **[WG2 · Framework Development](WG2)**, Lead: Dr John Helferich · Co-lead: Ms Alisa Kerschbaum
-- **[WG3 · Tools & Training](WG3)**, Lead: Dr Chiara Ruffa · Co-lead: Dr Silvia D'Amato
-- **[WG4 · Inclusion & Dissemination](WG4)**, Lead: Dr Revecca Pedi · Co-lead: Dr Šárka Kolmašová
+- **[WG1 · Building the Network](WG1)**, Lead: Dr Moritz Weiss · Co-lead: Prof Filip Ejdus
+- **[WG2 · Transfer of Knowledge](WG2)**, Lead: Dr John Helferich · Co-lead: Ms Alisa Kerschbaum
+- **[WG3 · Fostering the Next Generation of Scholars](WG3)**, Lead: Dr Chiara Ruffa · Co-lead: Dr Silvia D'Amato
+- **[WG4 · Inclusion, Representativeness & Ethics](WG4)**, Lead: Dr Revecca Pedi · Co-lead: Dr Šárka Kolmašová
 
 ## Resources
 

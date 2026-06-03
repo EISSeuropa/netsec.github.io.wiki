@@ -1,4 +1,4 @@
-# WG1 · Management & Coordination
+# WG1 · Building the Network
 
 The administrative spine of the Action. WG1 holds the moving parts
 of governance together, the Management Committee plenaries, the
