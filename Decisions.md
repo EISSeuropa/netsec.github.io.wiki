@@ -55,6 +55,30 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-06-04 · Research regions are a separate filter axis with a controlled vocabulary, shipped dark
+
+**Context.** The theme filter captures *what* a member studies, not *where*. A geographic axis was requested ([#555](https://github.com/EISSeuropa/netsec.github.io/issues/555)) so a visitor could narrow the directory to, say, people working on Russia. The question was whether to fold regions into the existing theme list or run them as their own facet.
+
+**Decision.** Research regions are a second, independent filter facet on `/people.html`, AND-combined with themes (so "cyber and Russia" is one query). They draw on a controlled vocabulary of eight regions held in the `regions` section of `data/keyword-aliases.json`, sourced from a new optional Research-regions checkbox on the join form. The row ships hidden and surfaces only once at least one member opts in.
+
+**Rationale.** Three choices were live. (a) A separate AND-combined axis (chosen) is the only one that lets a visitor express topic-and-place together; folding regions into the theme list would force a single OR-selection and lose that. (b) Free-text plus post-hoc clustering (how themes work) was rejected for regions because regions have a small natural closed set, so a checkbox prevents fragmentation at the source rather than cleaning it up afterwards. (c) A fine country-level or sub-regional taxonomy was rejected in favour of the EU Institute for Security Studies' lean eight-region grouping, which keeps each cluster meaningful while the membership is still small. Shipping dark mirrors the mentorship-facet precedent: the code lands ahead of the data with zero visible artefact, and the maintainer activates it by adding the form question. First real data (two opt-ins) landed the same week.
+
+**Who decided.** Maintainer (APB), [#555](https://github.com/EISSeuropa/netsec.github.io/issues/555) / [PR #558](https://github.com/EISSeuropa/netsec.github.io/pull/558).
+
+**Revisit when.** A region chip stays a single-member singleton well past a healthy opt-in rate (taxonomy too fine), or members ask for sub-regions or country-level granularity.
+
+## 2026-06-04 · Directory filters by clustered research themes, not raw keywords; peer-aligned eight-theme taxonomy
+
+**Context.** Members submit free-text research keywords. They fragment badly: at the point of review, 20 keyword mentions across the directory carried 19 distinct values, only one shared. A filter driven by raw keywords therefore groups almost nobody, which defeats the point of a filter.
+
+**Decision.** The directory's research-interest filter operates on a small curated set of broad **themes** (the `themes` map in `data/keyword-aliases.json`), not on the raw keywords. Member cards keep their specific keyword pills; clicking a pill selects that keyword's theme; exact-keyword lookup stays in the search box. The taxonomy is eight themes aligned with how peer bodies (EUISS, IISS, SIPRI, ECFR and similar) carve the field.
+
+**Rationale.** Three options were weighed. (a) Filter the raw keywords (rejected: fragments, as above). (b) Replace free text with a controlled-vocabulary picker in the form (deferred: it kills the long tail of specific keywords that make a card informative, and adds form-maintenance burden). (c) Keep free text but cluster it onto themes for the filter (chosen): it groups people who work in the same area while preserving each person's own words on their card. For the taxonomy itself, a peer-aligned eight beat a bespoke home-grown set because peer alignment travels as the membership grows, sidesteps bikeshedding, and reads as credible to the COST evaluators and journalists who visit. A one-line hint under the filter heading ([PR #563](https://github.com/EISSeuropa/netsec.github.io/pull/563)) tells visitors the chips group people by their individual keywords, so the broad theme chips do not read as a mismatch with the specific card pills.
+
+**Who decided.** Maintainer (APB), [PR #552](https://github.com/EISSeuropa/netsec.github.io/pull/552) (first clustering cut) and [PR #556](https://github.com/EISSeuropa/netsec.github.io/pull/556) (peer-aligned revision).
+
+**Revisit when.** One theme comes to dominate the distribution (too coarse), or the membership grows large enough that eight themes feel blunt and a second tier is warranted.
+
 ## 2026-05-31 · One anchored Working Groups page rendered from cost.eu, not four pages or a tabbed view
 
 **Context.** The site surfaced MC statistics throughout but did nothing with Working-Group data beyond the per-bio WG pills. The four WGs had no home for their objectives, leadership, members, or activities. cost.eu is the authoritative source for WG membership and leadership but lags three to four days behind reality, so any solution had to avoid hand-maintained copies.
