@@ -55,6 +55,30 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-06-17 · Glossary field guide held off the live site until it matures, via a `published` flag
+
+**Context.** The Glossary's "Concepts in European security studies" field guide built its first four factual concepts (CSDP, PESCO and the EDF, transatlantic burden-sharing, emerging and disruptive technologies) and its `FAQPage` / `DefinedTerm` structured data in the v1.12.0 batch. With only four entries, and the contested concepts still awaiting Working Group sign-off, the maintainer judged it too thin to put in front of COST evaluators as a v1.12.0 feature.
+
+**Decision.** Hold the field-guide section off the live Glossary for the v1.12.0 release behind a `"published": false` flag in `data/field-guide.json` (which `build-field-guide.py` reads to blank the rendered region), and ship it in v1.13.0 once the concept set has grown and cleared WG sign-off. The built code, the four concepts, and their hand translations stay in the repo, so republishing is a one-line flag flip.
+
+**Rationale.** Three options were live. (a) Ship the four concepts now was rejected: a four-item guide reads as a stub to evaluators, and the contested concepts need WG sign-off before any go public. (b) Revert the field-guide code entirely was rejected: it discards a working build pipeline and finished FR/DE translations, and the change was entangled with the keyword work it shipped alongside. (c) Gate behind a flag was chosen: it preserves the work, makes the eventual republish a one-line change, and keeps the `DefinedTermSet` JSON-LD on the COST-admin glossary terms, which are ready. The call also re-scoped v1.13.0 (the "working directory" release) around the field guide, because that release's headline directory features (profile pages, STSM hosting, ORCID publications, the mentorship matching panel) had shipped early into the v1.12.0 batch.
+
+**Who decided.** Maintainer, [#998](https://github.com/EISSeuropa/netsec.github.io/issues/998) / [PR #1016](https://github.com/EISSeuropa/netsec.github.io/pull/1016).
+
+**Revisit when.** The concept set clears Working Group sign-off and reaches enough entries to read as a reference (target v1.13.0), or the same flag mechanism is wanted for a second deferrable section.
+
+## 2026-06-17 · ESSC page becomes a frozen snapshot archive served by a year-aware renderer
+
+**Context.** After the Stockholm conference closed, the ESSC 2026 page still rendered from the live Indico feed. Left that way, a finished programme would mutate as the 2027 edition entered the data, and the page kept showing a "refreshed overnight" liveness cue for an event that was over.
+
+**Decision.** The ESSC 2026 page renders from a frozen snapshot, `data/essc-2026-programme.json`, copied at conference close, not from the live Indico feed. The shared programme renderer became year-aware so one script serves every edition, reading the conference year and data source from the page, and a hidden, noindex, unlinked `essc-2027.*` template is parked ready for next year.
+
+**Rationale.** Keeping the page on live Indico was rejected because a past programme would change under visitors as 2027 data landed. Hand-freezing the HTML was rejected because it loses the renderer's member-linking and shared popover and drifts from the shared component. Freezing the data and making the renderer year-aware was chosen: the page stays fixed, a single renderer serves all editions, and standing up next year's page becomes a data-and-template swap rather than a rebuild.
+
+**Who decided.** Maintainer, v1.12.0 batch.
+
+**Revisit when.** The 2027 conference cycle opens (flip `essc-2027` live), or the per-edition snapshot pattern needs generalising into a multi-year conference archive.
+
 ## 2026-06-04 · Research regions are a separate filter axis with a controlled vocabulary, shipped dark
 
 **Context.** The theme filter captures *what* a member studies, not *where*. A geographic axis was requested ([#555](https://github.com/EISSeuropa/netsec.github.io/issues/555)) so a visitor could narrow the directory to, say, people working on Russia. The question was whether to fold regions into the existing theme list or run them as their own facet.
