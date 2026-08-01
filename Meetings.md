@@ -56,14 +56,13 @@ Provisional agenda: ...
 
 ## Index
 
-Recorded meetings (most recent at the top). The Core Group meets approximately every two months as a *JourFix* (a fixed-cadence working session); the Management Committee meets less often, with its inaugural plenary scheduled for 18 September 2026.
+Recorded meetings (most recent at the top). The Core Group meets approximately every two months as a *JourFix* (a fixed-cadence working session); the Management Committee meets less often, with its inaugural plenary expected in September 2026 (the date is not yet confirmed).
 
 ### Forthcoming
 
-- **2026-09-18 · Inaugural Management Committee plenary** (also on the public roadmap and the home-page event banner).
-- **2026-09-18 · Core Group JourFix** (back-to-back with the MC plenary).
-- **2026-09-08 to 11 · NetSec ITC Conference** (Inclusiveness Target Country Conference Grant).
-- **2026-09-04 · Policy workshop** (topic + format TBC).
+- **Sep 2026 · Inaugural Management Committee plenary** *(date to be confirmed)*. Provisionally 18 September, from the event ledger, but nothing outside that ledger corroborates it. Held as provisional on the public roadmap and the home-page event banner.
+- **Sep 2026 · Core Group JourFix** *(date to be confirmed)*, expected back-to-back with the MC plenary.
+- **2026-09-13 · WG2 policy workshop**, *Great Power Politics and the Future of Alliances*, Bilkent University, Ankara. Applications close 15 August 2026.
 
 ### Past
 
