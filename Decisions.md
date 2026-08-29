@@ -55,6 +55,30 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-08-28 · Build generated files at deploy time rather than committing them
+
+**Context.** 582 of 1,193 tracked files were written by a machine. Each one needed a CI gate proving it was current, and each of those gates could fail a pull request that had not touched it. A two-line styling change rewrote 315 pages, which made the record of what actually changed unreadable and meant two styling changes could never be in progress at once.
+
+**Decision.** The 84 Open Graph cards, the 252 profile pages and the `?v=` cache-bust tokens are built by the Pages deploy and are no longer committed. Their drift gates are retired. The 213 member image variants stay committed.
+
+**Rationale.** The measurement decided the scope. Across all history the profile pages were 19,358 blobs and 448 MB at 77 rewrites per file, the cards 256 blobs at 3 rewrites each, and the image variants 144 blobs and 1.9 MB at one write each. The first two were worth moving and the third was not, and moving it would have made Pillow a dependency of the publish path where a silent absence ships a directory with every headshot broken. The deploy asserts that the counts match `data/bios.json` before it will publish, since the profile pages name the card URL without testing the file.
+
+**Who decided.** Maintainer (APB-LDN), on measurements taken in the session. Tracked as [#1716](https://github.com/EISSeuropa/netsec.github.io/issues/1716), superseding [#119](https://github.com/EISSeuropa/netsec.github.io/issues/119).
+
+**Revisit when.** The deploy's render step becomes the constraint on publish time, currently 35 seconds of a 74-second build. Caching the card manifest between runs is the first thing to try.
+
+## 2026-08-17 · Let a newer Pages deploy cancel the one holding the concurrency slot
+
+**Context.** The deploy workflow ran under `concurrency: {group: pages, cancel-in-progress: false}`, chosen so a queued deploy would wait rather than truncate one already in flight. On 11 August 2026 a deploy job entered the `queued` state and was never handed a runner, so it neither progressed nor failed. It held the `pages` slot for six days. Every scheduled and push-triggered deploy afterwards waited behind it and was cancelled when the next one arrived, which meant the live site stayed on the 11 August commit while four commits accumulated on `main`, two of them new member bios. Nothing raised an alarm, because GitHub records the blocked runs as cancelled rather than failed, and a scan of failed runs shows a clean board.
+
+**Decision.** `cancel-in-progress` is now `true`, so a newer deploy cancels whatever holds the slot and proceeds. Both jobs also carry a `timeout-minutes` ceiling.
+
+**Rationale.** The two failure modes are not symmetric in cost. A truncated deploy is republished by the next push or by the six-hourly heartbeat, which caps how long the site can lag at six hours, whereas a stuck slot froze the site indefinitely with no signal. The timeouts were the obvious first answer but cover less than they appear to, because the clock starts only once a runner picks a job up, and this job never got that far.
+
+**Who decided.** Maintainer (AL).
+
+**Revisit when.** A deploy is observed being cancelled mid-publish often enough to leave the site visibly wrong between the truncation and the next heartbeat, or GitHub adds a queue-time limit that would break the deadlock on its own.
+
 ## 2026-06-17 · Glossary field guide held off the live site until it matures, via a `published` flag
 
 **Context.** The Glossary's "Concepts in European security studies" field guide built its first four factual concepts (CSDP, PESCO and the EDF, transatlantic burden-sharing, emerging and disruptive technologies) and its `FAQPage` / `DefinedTerm` structured data in the v1.12.0 batch. With only four entries, and the contested concepts still awaiting Working Group sign-off, the maintainer judged it too thin to put in front of COST evaluators as a v1.12.0 feature.
