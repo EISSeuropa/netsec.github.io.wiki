@@ -56,16 +56,18 @@ Provisional agenda: ...
 
 ## Index
 
-Recorded meetings (most recent at the top). The Core Group meets approximately every two months as a *JourFix* (a fixed-cadence working session); the Management Committee meets less often, with its inaugural plenary expected in September 2026 (the date is not yet confirmed).
+Recorded meetings (most recent at the top). The Core Group meets approximately every two months as a *JourFix* (a fixed-cadence working session); the Management Committee meets less often, and held its inaugural plenary online on 11 September 2026.
 
 ### Forthcoming
 
-- **Sep 2026 · Inaugural Management Committee plenary** *(date to be confirmed)*. Provisionally 18 September, from the event ledger, but nothing outside that ledger corroborates it. Held as provisional on the public roadmap and the home-page event banner.
-- **Sep 2026 · Core Group JourFix** *(date to be confirmed)*, expected back-to-back with the MC plenary.
-- **2026-09-13 · WG2 policy workshop**, *Great Power Politics and the Future of Alliances*, Bilkent University, Ankara. Applications close 15 August 2026.
+- **Core Group JourFix** *(date to be confirmed)*. The event ledger placed one back-to-back with the MC plenary, and nothing outside that ledger confirms whether it took place (tracked in [#1491](https://github.com/EISSeuropa/netsec.github.io/issues/1491)).
 
 ### Past
 
+- **2026-09-13 · WG2 policy workshop**, *Great Power Politics and the Future of Alliances*, Bilkent University, Ankara *(notes pending)*.
+- **2026-09-11 · Inaugural Management Committee plenary**, online, 09:30 to 11:00 CEST *(minutes pending)*.
+- **2026-06-11 to 12 · European Security Studies Conference 2026**, Stockholm University. Members' preparation is on [ESSC 2026 member orientation](ESSC-2026-member-orientation).
+- **2026-06-09 to 11 · Early-Career Scholars Summer School**, Stockholm University.
 - **2026-05-07 · Core Group JourFix** *(notes pending; minutes to be added)*.
 - **2026-03-06 · Core Group JourFix** *(notes pending; minutes to be added)*.
 - **2026-01-09 to 21 · Core Group JourFix** *(notes pending; this was the founding-week working window through January, distinct from the regular cadence)*.
@@ -80,4 +82,4 @@ The COST Action started on 10 October 2025, so the January 2026 entry above mark
 
 ---
 
-*Last reviewed: 2026-05-27 by AL · Past Core Group entries seeded from the official Action event ledger; minutes pending.*
+*Last reviewed: 2026-09-18 by AL · Past Core Group entries seeded from the official Action event ledger; minutes pending. September entries checked against `data/events.json`.*

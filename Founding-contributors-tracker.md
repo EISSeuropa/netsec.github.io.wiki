@@ -117,7 +117,7 @@ NetSec maintainer (MC member, CH; ETH Zurich)
 ## Targets
 
 - **By 9 June 2026 (start of Summer School)**: 30+ ✅ entries in the directory.
-- **By 18 September 2026 (inaugural MC plenary)**: 40+ ✅ entries; all 23 originally-MC-Available founding contributors invited at least once.
+- **By 11 September 2026 (inaugural MC plenary)**: 40+ ✅ entries; all 23 originally-MC-Available founding contributors invited at least once.
 - **By 10 October 2026 (Year 1 anniversary)**: tracker reviewed during the §5 release-time cross-check; any still-pending invitations either re-sent or marked as declined for the audit trail.
 
 ---
