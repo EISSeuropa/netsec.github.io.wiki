@@ -55,6 +55,18 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-09-26 · Open calls live in the news file as a `call` type
+
+**Context.** The home page's new Now row needed a list of open calls with closing dates, for the grants and for the ESSC 2027 call for papers when it opens. A call already gets a news item when it is announced, so the question was whether to keep calls in a separate `data/calls.json` or mark the news item itself.
+
+**Decision.** A call is a news item with `type: "call"`, and its closing date is the item's `homeUntil`, which also takes it off the home page after that day.
+
+**Rationale.** One record per call means one place to edit and one translation to maintain, and the issue-driven publisher (`Type: Call`, `Closes: YYYY-MM-DD`) covers it without a second workflow. A separate file would have duplicated the title and link of an item that already exists. The cost is that a call with no news announcement cannot be listed, which has not happened so far.
+
+**Who decided.** Maintainer (AL), in PR #1881.
+
+**Revisit when.** Calls start needing fields a news item does not carry, such as eligibility or amounts per call, or the Open calls tile regularly lists more than two items.
+
 ## 2026-08-28 · Build generated files at deploy time rather than committing them
 
 **Context.** 582 of 1,193 tracked files were written by a machine. Each one needed a CI gate proving it was current, and each of those gates could fail a pull request that had not touched it. A two-line styling change rewrote 315 pages, which made the record of what actually changed unreadable and meant two styling changes could never be in progress at once.
