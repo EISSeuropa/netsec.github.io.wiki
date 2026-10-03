@@ -55,6 +55,30 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-10-03 · Place names typed as keywords are dropped, and the regions filter owns geography
+
+**Context.** The research-regions filter (2026-06-04 entry below) gave the Directory a geographic axis, and `drop_keywords` in `data/keyword-aliases.json` was added in #1701 to remove country names such as Ireland and Ukraine that members typed into the keyword box. Eleven other place names had been placed in themes instead, among them India, Latin America, Western Balkans and Middle East, ten of them under Foreign policy and diplomacy. For five members a place name was their only route into that theme, which is part of why it matched 38 of the 88 members with keywords.
+
+**Decision.** Every keyword that names a place, and nothing else, is listed in `drop_keywords`. A keyword that names a place and a topic, such as *Black Sea security* or *Russia-Ukraine war*, stays and is themed by its topic.
+
+**Rationale.** The audit found that every holder of the eleven place names already set the matching research region, so dropping them loses no information a visitor can filter on. Leaving them themed would have kept the rule applied unevenly, with Ukraine dropped and Western Balkans kept. The cost is that the place no longer appears as a pill on the member's card, and the region filter is the only place it shows.
+
+**Who decided.** Maintainer (AL), on an audit of all 256 keywords taken in the session, in [PR #1954](https://github.com/EISSeuropa/netsec.github.io/pull/1954).
+
+**Revisit when.** Members start typing sub-national places or areas the eight regions cannot express, such as the Arctic or the Sahel, often enough that a finer region list is wanted.
+
+## 2026-10-03 · Research themes rebalanced, and Theory and methods renamed
+
+**Context.** The 2026-06-04 entry set a revisit trigger of one theme coming to dominate the distribution. By October two had: Security and defence matched 39 of the 88 members with keywords and Foreign policy and diplomacy 38, so neither chip narrowed the Directory much. An audit found the larger theme held keywords that belong elsewhere, such as the drone and sensing keywords and *European security*, the most used keyword, and that conflict keywords were spread over Peace, Transnational and War. *Theory and methods* drew half its 24 members from subject areas: International relations, History and law.
+
+**Decision.** Keywords move to the theme that names their subject. Drones, sensing and military innovation go to Cyber and emerging technology, *European security* to European and transatlantic security order, and civil wars, separatism, political violence and their neighbours to War, military history and armed conflict. *Theory and methods* is renamed *Disciplines, theory and methods*. Security and defence falls to 25 members, Foreign policy and diplomacy to 34, and War grows from 4 to 12.
+
+**Rationale.** Splitting the two large themes into new ones was the alternative, and it was rejected because each move here had an existing theme that fitted better, so the taxonomy stays at seventeen themes. For Theory and methods, moving law and the disciplines out was considered, but no existing theme takes International relations or History, and a theme for them alone would have been a second catch-all. The rename changes the theme's URL slug, so a shared link filtering on `theory-and-methods` stops filtering. Peace, mediation and reconciliation falls from 10 members to 5 and is the theme to watch.
+
+**Who decided.** Maintainer (AL), in [PR #1954](https://github.com/EISSeuropa/netsec.github.io/pull/1954).
+
+**Revisit when.** Peace, mediation and reconciliation stays at 5 members or fewer through the next two releases, which would argue for merging it into War, or any theme passes 40% of the members with keywords again.
+
 ## 2026-09-26 · Open calls live in the news file as a `call` type
 
 **Context.** The home page's new Now row needed a list of open calls with closing dates, for the grants and for the ESSC 2027 call for papers when it opens. A call already gets a news item when it is announced, so the question was whether to keep calls in a separate `data/calls.json` or mark the news item itself.
