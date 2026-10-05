@@ -55,6 +55,18 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-10-05 · News is added by PR, and the issue publisher is removed
+
+**Context.** Since June an issue labelled `news` could be turned into a news item by the `news-publish` workflow, so that someone without git access could post news. A CI audit found it had never run: no issue had carried the label, and every news item since had been added to `data/news.json` by PR. The 2026-09-26 entry on open calls had counted on it for `Type: Call` items.
+
+**Decision.** The workflow, its script and the `news` label are removed. News items, calls included, are added to `data/news.json` by PR, as `docs/news-publishing.md` describes.
+
+**Rationale.** Keeping it cost little at run time but meant maintaining a script, its tests, an issue format and a page of documentation for a path nobody used. A call is still one news item with `type: "call"` and a `homeUntil`, so the open-calls decision stands without it.
+
+**Who decided.** Maintainer (AL), in [PR #1962](https://github.com/EISSeuropa/netsec.github.io/pull/1962).
+
+**Revisit when.** Someone without git access, such as a WG lead or the EISS office, needs to post news regularly. The removed workflow can be restored from git history.
+
 ## 2026-10-03 · Place names typed as keywords are dropped, and the regions filter owns geography
 
 **Context.** The research-regions filter (2026-06-04 entry below) gave the Directory a geographic axis, and `drop_keywords` in `data/keyword-aliases.json` was added in #1701 to remove country names such as Ireland and Ukraine that members typed into the keyword box. Eleven other place names had been placed in themes instead, among them India, Latin America, Western Balkans and Middle East, ten of them under Foreign policy and diplomacy. For five members a place name was their only route into that theme, which is part of why it matched 38 of the 88 members with keywords.
