@@ -55,6 +55,18 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-10-08 · The 44px target-size check is required to merge
+
+**Context.** *Every control clears 44px* measures every tappable control on the eight pages that carry them, at 375px and 1280px. It ran on PRs from August but could fail without blocking a merge, and on 26 and 27 September ten PRs merged with it red. Each failure was a real undersized control, found afterwards by reading check results by hand ([#1920](https://github.com/EISSeuropa/netsec.github.io/issues/1920)).
+
+**Decision.** The check is a required status check in the `protect-main` ruleset, so a PR with a control under 44px cannot merge. It reports on every PR: when nothing rendered changed, its first step passes without starting a browser.
+
+**Rationale.** A check that may fail is ignored within a day, and 44px is the documented floor for touch controls with no other enforcement. It had 32 green runs in a row over the 11 days before promotion, against the three weeks the issue proposed. A required check must report on every PR or a PR outside its scope waits forever, so the paths filter became a file-list step inside the one job. That was chosen over a second "satisfy" workflow, which would have to be kept in step with the first.
+
+**Who decided.** Maintainer (AL), in [PR #2005](https://github.com/EISSeuropa/netsec.github.io/pull/2005) and the ruleset change that followed.
+
+**Revisit when.** The check fails without a real undersized control behind it, such as a Chrome or server start-up failure. Then fix `scripts/measure.mjs` or take the check out of the ruleset until it is reliable again.
+
 ## 2026-10-05 · News is added by PR, and the issue publisher is removed
 
 **Context.** Since June an issue labelled `news` could be turned into a news item by the `news-publish` workflow, so that someone without git access could post news. A CI audit found it had never run: no issue had carried the label, and every news item since had been added to `data/news.json` by PR. The 2026-09-26 entry on open calls had counted on it for `Type: Call` items.
