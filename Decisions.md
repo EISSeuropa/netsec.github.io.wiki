@@ -55,6 +55,18 @@ Examples that **do not** belong here:
 
 ## Entries
 
+## 2026-10-17 · The bios sync places a new keyword under its suggested theme
+
+**Context.** Since [#2006](https://github.com/EISSeuropa/netsec.github.io/pull/2006) the data shape check fails while any member carries a keyword with no research theme. Every bios-sync PR that brought a new keyword then sat red until someone placed it by hand, seven keywords on [#2026](https://github.com/EISSeuropa/netsec.github.io/pull/2026) and five on [#2030](https://github.com/EISSeuropa/netsec.github.io/pull/2030) in one week.
+
+**Decision.** `sync-bios.py` writes `suggest_theme`'s pick into `data/keyword-aliases.json` and lists each placement in the PR body. A keyword with no close theme stays unthemed, and the gate still holds that PR.
+
+**Rationale.** The bios-sync PR is merged by hand, so a placement listed in its body is reviewed before it lands, which answers the worry that kept #2006 from editing the taxonomy automatically. Keeping the gate strict was the alternative, at the cost of a manual step on most sync PRs. Downgrading the gate to a warning was rejected because it brings back the silent gap that [#1955](https://github.com/EISSeuropa/netsec.github.io/issues/1955) closed.
+
+**Who decided.** Maintainer (AL), in [PR #2034](https://github.com/EISSeuropa/netsec.github.io/pull/2034).
+
+**Revisit when.** A wrong placement reaches `main` unnoticed, or the shared-word guess (which puts "Quantum key distribution policy" under Foreign policy through "policy") misplaces more keywords than it places well.
+
 ## 2026-10-08 · The 44px target-size check is required to merge
 
 **Context.** *Every control clears 44px* measures every tappable control on the eight pages that carry them, at 375px and 1280px. It ran on PRs from August but could fail without blocking a merge, and on 26 and 27 September ten PRs merged with it red. Each failure was a real undersized control, found afterwards by reading check results by hand ([#1920](https://github.com/EISSeuropa/netsec.github.io/issues/1920)).
